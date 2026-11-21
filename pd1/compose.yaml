@@ -1,0 +1,30 @@
+name: "${LAB_NAME:-oracle-pd1}"
+
+services:
+  oracle:
+    image: container-registry.oracle.com/database/free:23.26.3.0-amd64
+    platform: linux/amd64
+    pull_policy: missing
+    container_name: "${LAB_NAME:-oracle-pd1}"
+    hostname: "${LAB_NAME:-oracle-pd1}"
+    restart: unless-stopped
+
+    # Konteinera resursu ierobežojumi; tie nenosaka SGA lielumu.
+    cpus: 2.0
+    mem_limit: 4g
+    shm_size: 2g
+    stop_grace_period: 2m
+
+    ports:
+      - "127.0.0.1:${ORACLE_PORT:-1521}:1521"
+
+    environment:
+      ORACLE_PWD: "${ORACLE_PWD:?Iestatiet ORACLE_PWD faila .env}"
+      ORACLE_CHARACTERSET: AL32UTF8
+
+    volumes:
+      - oracle-data:/opt/oracle/oradata
+
+volumes:
+  oracle-data:
+    name: "${LAB_NAME:-oracle-pd1}-data"

@@ -1,0 +1,16 @@
+# Lokālie paroles un vides iestatījumi
+.env
+.env.*
+!.env.example
+
+# IntelliJ IDEA lokālie faili
+.idea/
+*.iml
+
+# Word pagaidu faili
+~$*.docx
+*.tmp
+
+# Operētājsistēmas palīgfaili
+Thumbs.db
+.DS_Store

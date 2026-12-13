@@ -72,7 +72,6 @@ connect by level <= 100000;
 commit;
 
 -- Q15. Tabulu apskate un faktiskais rindu skaits.
--- Apskatei pietiek ar pirmo rezultātu lapu; visas rindas ielādēt nav vajadzīgs.
 select * from pd1.klienti_heap;
 
 select * from pd1.pasutijumi_heap;

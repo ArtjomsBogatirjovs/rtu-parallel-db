@@ -9,7 +9,7 @@ create tablespace pd2_ts2 datafile size 100m autoextend off
 create tablespace pd2_ts3 datafile size 100m autoextend off
     extent management local autoallocate segment space management auto;
 
--- Aizstāt paroles vietturi tikai lokālajā SQL konsolē.
+-- CHANGE_ME_PD2_PASSWORD ir lokālās darba lietotāja paroles vietturis.
 create user pd2 identified by "CHANGE_ME_PD2_PASSWORD"
     default tablespace pd2_ts1 temporary tablespace temp
     quota 100m on pd2_ts1 quota 100m on pd2_ts2 quota 100m on pd2_ts3;

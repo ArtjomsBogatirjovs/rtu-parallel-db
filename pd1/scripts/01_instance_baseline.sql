@@ -46,7 +46,7 @@ where b.paddr = p.addr
 order by b.name;
 
 -- Q5. SGA izmēru rādītāji; 1 MB = 1 048 576 baiti.
--- Rindas ietver arī kopsavilkuma rādītājus; tās visas nedrīkst summēt.
+-- Rindās ir arī kopsavilkuma rādītāji, tādēļ visu vērtību summa nav SGA lielums.
 select * from v$sgainfo
 order by name;
 

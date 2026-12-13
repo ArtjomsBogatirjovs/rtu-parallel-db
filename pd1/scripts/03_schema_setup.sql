@@ -1,7 +1,7 @@
 -- 1. praktiskais darbs. Darba lietotāja izveide.
 -- Savienojums: PD1_SYS_PDB; SYS AS SYSDBA; FREEPDB1.
 
--- Aizvietot <lokala_parole> ar savu paroli tikai lokālajā SQL konsolē.
+-- <lokala_parole> ir lokālās darba lietotāja paroles vietturis.
 create user pd1 identified by "<lokala_parole>"
     default tablespace users
     temporary tablespace temp
@@ -17,4 +17,3 @@ select username, account_status,
        default_tablespace, temporary_tablespace
 from dba_users
 where username = 'PD1';
-

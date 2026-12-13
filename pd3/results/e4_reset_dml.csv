@@ -1,0 +1,4 @@
+komanda,id,affected_rows,klienta_pazinojums
+update,1,1,1 row affected
+update,3,1,1 row affected
+delete,4,,completed

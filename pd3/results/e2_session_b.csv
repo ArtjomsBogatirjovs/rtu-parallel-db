@@ -1,0 +1,2 @@
+mezgls,server_uuid,connection_id,izolacija,gr_consistency,autocommit
+mysql-pd3-1.pd3.internal,f84bc0e1-f72f-11f1-a51e-524a07926990,746,READ-COMMITTED,AFTER,1

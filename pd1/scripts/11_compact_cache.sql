@@ -1,4 +1,4 @@
--- PD1_SYS_ROOT / FREE (CDB$ROOT). Pēc salīdzināšanas vaicājumiem.
+-- PD1_SYS_ROOT / FREE (CDB$ROOT). Kešatmiņas padomnieka metadati.
 -- K2. Fizisko lasījumu prognoze dažādiem kešatmiņas lielumiem.
 -- Kešatmiņas lielumu nemaina; šī ir prognoze, nevis izmērīts ieguvums.
 select size_for_estimate as cache_mb, size_factor,

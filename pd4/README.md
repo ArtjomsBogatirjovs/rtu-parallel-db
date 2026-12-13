@@ -2,7 +2,7 @@
 
 Artjoms Bogatirjovs, 171RDB112. YugabyteDB ar relāciju YSQL saskarni.
 
-**Statuss:** sagatavota konfigurācija, SQL un atskaites melnraksts. Lokālā instalēšana un rezultāti vēl nav apstiprināti. Melnraksts: `ArtjomsBogatirjovs171RDB112_4pd_draft.docx`. Gala atskaite pēc faktiskās izpildes būs `ArtjomsBogatirjovs171RDB112_4pd.docx`.
+**Statuss:** sagatavota konfigurācija, SQL un atskaites melnraksts. Attēla lejupielāde ir apstiprināta; klastera gatavība un SQL rezultāti vēl nav apstiprināti. Melnraksts: `ArtjomsBogatirjovs171RDB112_4pd_draft_v2.docx`. Gala atskaite pēc faktiskās izpildes būs `ArtjomsBogatirjovs171RDB112_4pd.docx`.
 
 ## Sastāvs un vide
 
@@ -25,15 +25,15 @@ Komandas izpilda šajā `pd4/` katalogā. Lokālu `.env` veido pēc `.env.exampl
 ```text
 docker compose config --quiet
 docker compose pull
-docker compose run --rm --no-deps --user 0:0 --entrypoint chown yb1 yugabyte:yugabyte /mnt/disk0
-docker compose run --rm --no-deps --user 0:0 --entrypoint chown yb2 yugabyte:yugabyte /mnt/disk0
-docker compose run --rm --no-deps --user 0:0 --entrypoint chown yb3 yugabyte:yugabyte /mnt/disk0
+docker compose run --rm --no-deps --user 0:0 --entrypoint chown yb1 -v yugabyte: /mnt/disk0
+docker compose run --rm --no-deps --user 0:0 --entrypoint chown yb2 -v yugabyte: /mnt/disk0
+docker compose run --rm --no-deps --user 0:0 --entrypoint chown yb3 -v yugabyte: /mnt/disk0
 docker compose up -d --wait --wait-timeout 600 yb1
 docker compose up -d --wait --wait-timeout 600 yb2
 docker compose up -d --wait --wait-timeout 600 yb3
 ```
 
-Sējuma īpašnieka iestatīšana attiecas tikai uz trim jaunajiem PD4 sējumiem. Serveri darbojas kā `yugabyte`, nevis root. Otrā un trešā mezgla `--join` norāda pirmo mezglu. Healthcheck izmanto `pg_isready`; tas pārbauda SQL savienojumu pieņemšanu, bet neaizstāj RF un topoloģijas apstiprinājumu. Nekāda SQL inicializācija nav paslēpta konteinera palaišanas komandā.
+Sējuma īpašnieka iestatīšana attiecas tikai uz trim jaunajiem PD4 sējumiem. Pieraksts `yugabyte:` izmanto šī lietotāja primāro grupu, nevis pieņem vienāda nosaukuma grupas esamību. Serveri darbojas kā `yugabyte`, nevis root. Otrā un trešā mezgla `--join` norāda pirmo mezglu. Healthcheck izmanto `pg_isready`; tas pārbauda SQL savienojumu pieņemšanu, bet neaizstāj RF un topoloģijas apstiprinājumu. Nekāda SQL inicializācija nav paslēpta konteinera palaišanas komandā.
 
 ## Atkārtota palaišana un dati
 
@@ -70,3 +70,5 @@ YSQL izmanto paroles autentifikāciju ar SCRAM-SHA-256. Šis ir lokāls mācību
 - [Oficiālā attēla linux/amd64 manifests](https://hub.docker.com/layers/yugabytedb/yugabyte/2026.1.3.2-b1/images/sha256-b989632c4a8caac17b8da0fd0333abcc7f9dd923a1787d4dea740a64b81df8b3)
 - [yugabyted konfigurācija](https://docs.yugabyte.com/stable/reference/configuration/yugabyted/)
 - [YSQL API](https://docs.yugabyte.com/stable/api/ysql/)
+
+- [GNU Coreutils - chown](https://github.com/coreutils/coreutils/blob/master/man/chown.x)

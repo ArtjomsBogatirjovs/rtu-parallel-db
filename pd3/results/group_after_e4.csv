@@ -1,0 +1,4 @@
+member_host,member_port,member_id,member_state,member_role,member_version,member_communication_stack
+mysql-pd3-1.pd3.internal,3306,f84bc0e1-f72f-11f1-a51e-524a07926990,ONLINE,PRIMARY,8.4.13,XCom
+mysql-pd3-2.pd3.internal,3306,f8667ee6-f72f-11f1-9d5c-4a9229f132d8,ONLINE,PRIMARY,8.4.13,XCom
+mysql-pd3-3.pd3.internal,3306,f8367263-f72f-11f1-9173-f22e8f3273c2,ONLINE,PRIMARY,8.4.13,XCom

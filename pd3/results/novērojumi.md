@@ -1,13 +1,13 @@
 # Eksperimentu protokols
 
-E1-E3 izpildīti un pārbaudīti pēc faktiskajiem IntelliJ ekrānattēliem. E4 vēl nav izpildīts. CSV faili ir precīzs attēlos redzamo rezultātu pārraksts, nevis tiešs DB eksports. Sākuma dati ir (1,1,100), (2,1,200), (3,2,300).
+E1-E4 izpildīti un pārbaudīti pēc faktiskajiem IntelliJ ekrānattēliem. CSV faili ir precīzs attēlos redzamo rezultātu pārraksts, nevis tiešs DB eksports. Sākuma dati ir (1,1,100), (2,1,200), (3,2,300).
 
 | Eksperiments | B update / insert | B commit | A commit / R3 commit |
 |---|---|---|---|
 | E1 | Abi priekšraksti sekmīgi, redzamas id=1 izmaiņas un id=4 ievietošana; klienta DML rindu skaitītāji attēlā nav redzami | Sekmīgs (6. solis) | Abi sekmīgi (8., 9. solis) |
 | E2 | UPDATE: 1 row affected; INSERT: 1 row affected | Sekmīgs (6. solis) | Abi sekmīgi (8., 9. solis) |
 | E3 | UPDATE: 1 row affected; INSERT: 1 row affected | Sekmīgs (6. solis) | Abi sekmīgi (8., 9. solis) |
-| E4 | | | |
+| E4 | UPDATE: 1 row affected; INSERT: 1 row affected | Sekmīgs (8. solis) | Abi sekmīgi (10., 11. solis) |
 
 ## E1 - faktiskie novērojumi
 
@@ -52,8 +52,28 @@ A un B: node1, server_uuid `f84bc0e1-f72f-11f1-a51e-524a07926990`; connection_id
 
 Netīra lasīšana: nē (R0=R1). Neatkārtojama lasīšana: nē (R0/R2, id=1 paliek 100). Fantoma lasīšana: nē (R0/R2, id kopa paliek {1, 2}). RR parastajam SELECT saglabājās pirmā konsekventā lasījuma momentuzņēmums; R3 jaunā tranzakcijā apstiprināja, ka B izmaiņas fiksētas, nevis zaudētas. Kļūdas iesniegtajos E3 attēlos nav konstatētas.
 
-E4 A update (ietekmēto rindu skaits):
+## E4 - faktiskie novērojumi
 
-E4 gala nolasījumu commit A/B:
+Reset pirms E4: abi UPDATE priekšraksti uzrāda 1 row affected; DELETE pabeigts (klienta žurnālā tikai completed, bez rindu skaitītāja). Commit sekmīgs. R0 apstiprina sākotnējo atlasi, B sekmīgais INSERT apstiprina id=4 pieejamību un B 6. solī id=3 sākotnējā vērtība ir 300. Reset DELETE rindu skaitītājs nav izdomāts.
 
-Atkāpes, kļūdas un neparedzēta gaidīšana (ja bija):
+A: node1, server_uuid `f84bc0e1-f72f-11f1-a51e-524a07926990`, connection_id 1226; B: node2, server_uuid `f8667ee6-f72f-11f1-9d5c-4a9229f132d8`, connection_id 1211. Abām READ-COMMITTED, AFTER, autocommit=0.
+
+B 4. solī atjaunina id=1 līdz 150 un ievieto (4,1,400); katram DML 1 row affected. A 5. solī atjaunina id=3 līdz 350 (1 row affected) pirms B commit. B 6. solī nolasa (3,2,300), kamēr A nav apstiprināta. A 7. solī R1 neredz B neapstiprinātās izmaiņas. B commit pabeigts 23:02:59.049; A R2 izpildīts 23:03:18.928; A commit pabeigts 23:03:27.711. Agrākais B diagnostikas commit žurnālā ir pirms rakstīšanas tranzakcijas sākuma.
+
+| Lasījums | id=1 | id=2 | id=4 | Rindu skaits |
+|---|---:|---:|---:|---:|
+| R0 pirms B izmaiņām | 100 | 200 | nav | 2 |
+| R1 pirms B commit | 100 | 200 | nav | 2 |
+| R2 pēc B commit, pirms A commit | 150 | 200 | 400 | 3 |
+| R3 jaunā A tranzakcijā | 150 | 200 | 400 | 3 |
+
+Netīra lasīšana: nē (A R1 un B 6. solis). Neatkārtojama lasīšana: jā (R0/R2, id=1: 100 -> 150). Fantoma lasīšana: jā (R0/R2, id=4). A rakstītā rinda id=3 neietilpst pētāmajā predikātā. R3 nav anomālija.
+
+| id | grupa | daudzums A (node1) | daudzums B (node2) |
+|---:|---:|---:|---:|
+| 1 | 1 | 150 | 150 |
+| 2 | 1 | 200 | 200 |
+| 3 | 2 | 350 | 350 |
+| 4 | 1 | 400 | 400 |
+
+R3, abu gala lasījumu un abu rakstīšanas tranzakciju commit sekmīgi. Gala lasījumi sakrīt; grupas sastāvs pirms E1 un pēc E4 sakrīt (3 ONLINE PRIMARY, 8.4.13, XCom, tie paši UUID). Kļūdas vai sertifikācijas konflikts E4 iesniegtajos attēlos nav konstatēti. Rakstīšana notika atšķirīgām PK vērtībām, tāpēc šis nav konfliktējošas vienas rindas atjaunināšanas tests. AFTER ir replikācijas sinhronizācijas garantija; novērojumi nepierāda globālu RR vai SERIALIZABLE izolāciju. Trešā mezgla gala tabulas lasījums netika veikts; tā dalību pierāda grupas metadati.

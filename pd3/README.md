@@ -1,8 +1,8 @@
 # 3. praktiskais darbs - Tranzakcijas
 
-**Statuss:** darba vide sagatavota, E1-E3 izpildīti. E4 vēl jāizpilda.
+**Statuss:** izpildīts. E1-E4 pabeigti, rezultāti dokumentēti.
 
-**Turpinājums:** esošajā vidē neatkārto inicializāciju un E1-E3. Izpilda `05_reset.sql` A1 un sāk E4 ar `e4_a.sql`/A1 un `e4_b.sql`/B2 atbilstoši 4. sadaļai. Pirms 1. un 2. soļa ieslēdz Tx:Manual; abām sesijām jāuzrāda READ-COMMITTED, AFTER, autocommit=0 un atšķirīgi server_uuid. Ja autocommit=1, ieslēdz Manual un atkārto tikai sesijas iestatījumu bloku pirms start transaction.
+Atskaite: `ArtjomsBogatirjovs171RDB112_3pd.docx`. Esošajā vidē inicializāciju un eksperimentus neatkārto. Zemāk aprakstīta darba reproducēšanas secība.
 
 MySQL Community Server 8.4.13 (attēls `mysql:8.4.13.1`), InnoDB, Group Replication multi-primary, XCom. Trīs aktīvi SQL serveri ar atsevišķiem datu sējumiem vienā datorā.
 
@@ -79,7 +79,7 @@ B atjaunina id=1 līdz 150 un ievieto (4,1,400). A visos lasījumos lieto vienā
 | E3 | e3_a.sql / A1 | e3_b.sql / B1 | REPEATABLE READ | READ COMMITTED |
 | E4 | e4_a.sql / A1 | e4_b.sql / B2 | READ COMMITTED | READ COMMITTED |
 
-Pirms E2, E3 un E4 izpilda `05_reset.sql` A1 tikai pēc abu iepriekšējo tranzakciju pabeigšanas. Pirms E1 dati jau ievadīti ar `03_schema.sql`. Izpilda tikai numurētos SQL blokus norādītajā secībā (ne visu A vai B failu uzreiz). Saglabā vienu fizisku sesiju katrai konsolei; neizmanto automātisku commit vai reconnect. Pēc iestatījumu blokiem pārbauda autocommit=0, izolācijas līmeni un sesiju identitāti: E1-E3 vienāds server_uuid, atšķirīgi connection_id; E4 atšķirīgi server_uuid.
+Pirms E2, E3 un E4 izpilda `05_reset.sql` A1 tikai pēc abu iepriekšējo tranzakciju pabeigšanas. Svaigā vidē pirms E1 dati jau ievadīti ar `03_schema.sql`; atkārtojot visu eksperimentu kopu, pirms E1 arī atjauno sākuma datus ar `05_reset.sql`. Izpilda tikai numurētos SQL blokus norādītajā secībā (ne visu A vai B failu uzreiz). Saglabā vienu fizisku sesiju katrai konsolei; neizmanto automātisku commit vai reconnect. Pēc iestatījumu blokiem pārbauda autocommit=0, izolācijas līmeni un sesiju identitāti: E1-E3 vienāds server_uuid, atšķirīgi connection_id; E4 atšķirīgi server_uuid.
 
 ### E1-E3
 
@@ -117,29 +117,18 @@ Sagaida katra commit sekmīgu pabeigšanu. E1-E3 mainās tikai A izolācijas lī
 
 Ja rodas kļūda, pārtrauc eksperimentu un saglabā soli, kļūdas kodu un tekstu. Ja abas sesijas pieejamas un nav aktīvas gaidīšanas komandas, izpilda `rollback;` abās. Ja commit iznākums nav zināms, noskaidro faktisko stāvokli pirms reset. Neatkārto sekmīgi izpildītu inicializāciju. Sesijas nedrīkst atstāt dīkstāvē ilgāk par 600 sekundēm.
 
-## 5. Rezultāti
+## 5. Faktiskie rezultāti
 
-E1-E3 faktiskie dati ir saglabāti `results/`, visi 42 iesniegtie attēli - `images/`. CSV izveidoti no ekrānattēliem, skatīt `results/CSV_AVOTI.md`. Word atskaitē dokumentēti E1-E3; pārējās sadaļas papildina pēc E4.
+| Eksperiments | Netīra lasīšana | Neatkārtojama lasīšana | Fantoma lasīšana |
+|---|---|---|---|
+| E1 RU | Jā | Jā | Jā |
+| E2 RC | Nē | Jā | Jā |
+| E3 RR | Nē | Nē | Nē |
+| E4 RC/RC | Nē | Jā | Jā |
 
+E4 pēc abu tranzakciju commit node1 un node2 nolasīja vienādas rindas: (1,1,150), (2,1,200), (3,2,350), (4,1,400). Pirms E1 un pēc E4 grupā visi trīs mezgli ir ONLINE PRIMARY. E1-E3 pārbauda lokālo izolāciju, E4 - paralēlas tranzakcijas divās aktīvās instancēs. Replikācijas AFTER nav SQL izolācijas līmenis.
 
-Saglabā SELECT rezultātus pirms nākamā soļa (CSV ar virsrakstiem un visām rindām):
-- `results/eN_r0.csv`, `eN_r1.csv`, `eN_r2.csv`, `eN_r3.csv` (N=1-4).
-- `results/e4_b_id3.csv`, `e4_final_a.csv`, `e4_final_b.csv`.
-- `results/novērojumi.md` - faktiskais DML ietekmēto rindu skaits un commit iznākumi.
-
-| Attēls mapē `images/` | Saturs |
-|---|---|
-| 01_docker.png (ja pieejams) | Trīs MySQL konteineri un to porti; pirms E1 grupas topoloģiju jau pierāda 02_group.png |
-| 02_group.png | Trīs ONLINE PRIMARY pirms E1 |
-| eN_sessions.png | A/B sesiju UUID, connection_id, izolācijas līmenis, consistency, autocommit |
-| e1_r0.png | Sākotnējais SELECT |
-| eN_r1.png | A lasījums pirms B commit |
-| eN_r2.png | A lasījums pēc B commit, A vēl atvērta |
-| e4_final.png | Abu mezglu gala dati |
-| 03_group_after.png | Grupas stāvoklis pēc E4 |
-| eN_error.png | Tikai faktiska konflikta vai kļūdas gadījumā |
-
-Ja abi rezultāti nav salasāmi vienā attēlā, saglabā atsevišķi A un B attēlus. Paroles neiekļauj. Konfigurācijas TSV un manifesta JSON saglabāti atsevišķi no eksperimentu rezultātiem.
+Mapē `images/` saglabāti visi 60 iesniegtie ekrānattēli (PNG bez pikseļu izmaiņām). Mapē `results/` ir 37 CSV (faktisko ekrānattēlu pārraksti, nevis tiešs DB eksports), trīs sākotnējās konfigurācijas TSV, manifesta JSON un novērojumu protokols. CSV izcelsme norādīta `CSV_AVOTI.md`. Word satur būtiskās komandas, rezultātus un analīzi. E2 B diagnostikā sākotnēji autocommit=1; pirms rakstīšanas žurnālā apstiprināts Manual režīms. E4 reset DELETE rindu skaitītājs nav redzams, taču komanda pabeigta.
 
 ## 6. Avoti
 

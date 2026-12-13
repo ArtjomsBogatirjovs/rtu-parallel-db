@@ -1,6 +1,8 @@
 # 3. praktiskais darbs - Tranzakcijas
 
-**Statuss:** darba vide sagatavota; eksperimenti E1-E4 vēl jāizpilda.
+**Statuss:** darba vide sagatavota, E1 izpildīts. E2-E4 vēl jāizpilda.
+
+**Turpinājums:** esošajā vidē neatkārto inicializāciju un E1. Pēc abu E1 tranzakciju pabeigšanas izpilda `05_reset.sql` A1 un sāk E2 ar `e2_a.sql`/`e2_b.sql` atbilstoši 4. sadaļai. Pirms nākamā eksperimenta atjauno sesijas iestatījumus.
 
 MySQL Community Server 8.4.13 (attēls `mysql:8.4.13.1`), InnoDB, Group Replication multi-primary, XCom. Trīs aktīvi SQL serveri ar atsevišķiem datu sējumiem vienā datorā.
 
@@ -117,6 +119,9 @@ Ja rodas kļūda, pārtrauc eksperimentu un saglabā soli, kļūdas kodu un teks
 
 ## 5. Rezultāti
 
+E1 faktiskie dati ir saglabāti `results/`, visi 14 iesniegtie attēli - `images/`. E1 CSV izveidoti no ekrānattēliem, skatīt `results/CSV_AVOTI.md`. Word atskaitē dokumentēts pabeigtais E1; pārējās sadaļas papildina pēc E2-E4.
+
+
 Saglabā SELECT rezultātus pirms nākamā soļa (CSV ar virsrakstiem un visām rindām):
 - `results/eN_r0.csv`, `eN_r1.csv`, `eN_r2.csv`, `eN_r3.csv` (N=1-4).
 - `results/e4_b_id3.csv`, `e4_final_a.csv`, `e4_final_b.csv`.
@@ -124,7 +129,7 @@ Saglabā SELECT rezultātus pirms nākamā soļa (CSV ar virsrakstiem un visām 
 
 | Attēls mapē `images/` | Saturs |
 |---|---|
-| 01_docker.png | Trīs MySQL konteineri un to porti |
+| 01_docker.png (ja pieejams) | Trīs MySQL konteineri un to porti; pirms E1 grupas topoloģiju jau pierāda 02_group.png |
 | 02_group.png | Trīs ONLINE PRIMARY pirms E1 |
 | eN_sessions.png | A/B sesiju UUID, connection_id, izolācijas līmenis, consistency, autocommit |
 | e1_r0.png | Sākotnējais SELECT |

@@ -1,3 +1,72 @@
-# 4. praktiskais darbs - NewSQL datu bāzes sistēmas
+# PD4 - NewSQL datu bāzes sistēmas
 
-**Statuss:** nav sākts.
+Artjoms Bogatirjovs, 171RDB112. YugabyteDB ar relāciju YSQL saskarni.
+
+**Statuss:** sagatavota konfigurācija, SQL un atskaites melnraksts. Lokālā instalēšana un rezultāti vēl nav apstiprināti. Melnraksts: `ArtjomsBogatirjovs171RDB112_4pd_draft.docx`. Gala atskaite pēc faktiskās izpildes būs `ArtjomsBogatirjovs171RDB112_4pd.docx`.
+
+## Sastāvs un vide
+
+`compose.yaml` - atsevišķs trīs mezglu klasteris; `sql/` - datu bāze, loma, shēma, divas tabulas, fiksēti dati, trīs vaicājumi un vides metadati; `images/` un `results/` - faktiskajiem darba materiāliem. Pašlaik šajos divos katalogos rezultātu nav.
+
+Windows 11 Pro x64, Docker Desktop Linux/WSL 2, IntelliJ IDEA Ultimate. Attēls `yugabytedb/yugabyte:2026.1.3.2-b1`, platforma `linux/amd64`, Compose fiksē konkrēto šīs platformas manifestu:
+
+```text
+sha256:b989632c4a8caac17b8da0fd0333abcc7f9dd923a1787d4dea740a64b81df8b3
+```
+
+Katram mezglam: 2 CPU un 4 GB RAM limits; kopā 6 CPU un 12 GB. 1 MB = 1 048 576 baiti; 1 GB = 1 073 741 824 baiti. Tie ir konfigurēti limiti, nevis izmērīts patēriņš. Pirms pirmās palaišanas nepieciešami brīvi izvēlētie porti, pietiekama Docker VM atmiņa un diska vieta. Plānotais RF ir 3; to un faktiskās replikas apstiprina pēc visu mezglu pievienošanas.
+
+Docker izvietojums ar yugabyted dokumentācijā ir atzīmēts kā EA; šis komplekts paredzēts mācībām, nevis production videi.
+
+## Sākotnējā instalēšana
+
+Komandas izpilda šajā `pd4/` katalogā. Lokālu `.env` veido pēc `.env.example`, norādot neatklājamu `YSQL_PASSWORD`. Paroles un `.env` nav repozitorija saturs. `.env` paroles maiņa pēc inicializācijas pati par sevi nemaina datu bāzes paroli.
+
+```text
+docker compose config --quiet
+docker compose pull
+docker compose run --rm --no-deps --user 0:0 --entrypoint chown yb1 yugabyte:yugabyte /mnt/disk0
+docker compose run --rm --no-deps --user 0:0 --entrypoint chown yb2 yugabyte:yugabyte /mnt/disk0
+docker compose run --rm --no-deps --user 0:0 --entrypoint chown yb3 yugabyte:yugabyte /mnt/disk0
+docker compose up -d --wait --wait-timeout 600 yb1
+docker compose up -d --wait --wait-timeout 600 yb2
+docker compose up -d --wait --wait-timeout 600 yb3
+```
+
+Sējuma īpašnieka iestatīšana attiecas tikai uz trim jaunajiem PD4 sējumiem. Serveri darbojas kā `yugabyte`, nevis root. Otrā un trešā mezgla `--join` norāda pirmo mezglu. Healthcheck izmanto `pg_isready`; tas pārbauda SQL savienojumu pieņemšanu, bet neaizstāj RF un topoloģijas apstiprinājumu. Nekāda SQL inicializācija nav paslēpta konteinera palaišanas komandā.
+
+## Atkārtota palaišana un dati
+
+Jau izveidoto konteineru palaišana notiek kopā, lai atjaunotos Master kvorums:
+
+```text
+docker compose start
+```
+
+Darba beigās aptur tikai šo projektu:
+
+```text
+docker compose stop
+```
+
+Dati, žurnāli un mezglu konfigurācija saglabājas sējumos `pd4-yb-1-data`, `pd4-yb-2-data`, `pd4-yb-3-data`, zem `/mnt/disk0/yb_data`. Sējumi netiek dzēsti. Tīkls: `pd4-yb-net`. `/mnt/disk1` ir neizmantots neliels tmpfs, nevis datu sējums. Iepriekšējo darbu resursi netiek mainīti.
+
+## Savienojums
+
+| Pakalpojums | Windows adrese | Konteinera ports |
+|---|---|---|
+| YSQL, mezgli 1/2/3 | `127.0.0.1:54331` / `54332` / `54333` | 5433 |
+| YugabyteDB UI, mezgls 1 | `http://127.0.0.1:15433` | 15433 |
+| Master UI, mezgli 1/2/3 | `http://127.0.0.1:7001` / `7002` / `7003` | 7000 |
+| TServer UI, mezgli 1/2/3 | `http://127.0.0.1:9001` / `9002` / `9003` | 9000 |
+
+IntelliJ izmanto PostgreSQL JDBC draiveri; atsevišķs PostgreSQL serveris nav nepieciešams. Administrators: `yugabyte`, sākuma datu bāze `yugabyte`; darba loma pēc SQL izveides: `pd4_lab`, datu bāze/shēma `pd4`. Darba JDBC URL: `jdbc:postgresql://127.0.0.1:54331/pd4?sslmode=disable`. Connection Manager ir izslēgts. DDL izpildei izmanto autocommit; DML ievadei SQL satur skaidru `begin`/`commit` bloku.
+
+YSQL izmanto paroles autentifikāciju ar SCRAM-SHA-256. Šis ir lokāls mācību izvietojums bez TLS; tas nav ražošanas drošības konfigurācijas paraugs. RPC 7100/9100 ir pieejami tikai Docker tīklā, UI un SQL hosta porti piesaistīti localhost. Visi trīs mezgli atrodas vienā fiziskā datorā un nav neatkarīgas fiziskas atteices zonas.
+
+## Tehniskie avoti
+
+- [YugabyteDB 2026.1 izlaidumi](https://docs.yugabyte.com/stable/releases/ybdb-releases/v2026.1/)
+- [Oficiālā attēla linux/amd64 manifests](https://hub.docker.com/layers/yugabytedb/yugabyte/2026.1.3.2-b1/images/sha256-b989632c4a8caac17b8da0fd0333abcc7f9dd923a1787d4dea740a64b81df8b3)
+- [yugabyted konfigurācija](https://docs.yugabyte.com/stable/reference/configuration/yugabyted/)
+- [YSQL API](https://docs.yugabyte.com/stable/api/ysql/)

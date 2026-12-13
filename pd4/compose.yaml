@@ -1,0 +1,164 @@
+# Lokāls mācību klasteris; visi mezgli atrodas vienā fiziskā datorā.
+name: pd4-yugabyte
+
+x-node: &node
+  image: yugabytedb/yugabyte:2026.1.3.2-b1@sha256:b989632c4a8caac17b8da0fd0333abcc7f9dd923a1787d4dea740a64b81df8b3
+  platform: linux/amd64
+  user: yugabyte
+  working_dir: /home/yugabyte
+  restart: unless-stopped
+  stop_grace_period: 60s
+  cpus: 2.0
+  mem_limit: 4g
+  shm_size: 256m
+  environment:
+    YSQL_PASSWORD: ${YSQL_PASSWORD:?YSQL_PASSWORD nav iestatīta .env failā}
+  networks:
+    - pd4-net
+  # Attēla neizmantotais otrais disks nav pastāvīgs datu sējums.
+  tmpfs:
+    - /mnt/disk1:size=1048576
+  ulimits:
+    nofile:
+      soft: 65536
+      hard: 65536
+
+services:
+  yb1:
+    <<: *node
+    container_name: yb-pd4-1
+    hostname: yb-pd4-1
+    command:
+      - bin/yugabyted
+      - start
+      - --advertise_address=yb-pd4-1
+      - --base_dir=/mnt/disk0/yb_data
+      - --background=false
+      - --cloud_location=local.riga.pc1
+      - --fault_tolerance=none
+      - --ysql_enable_auth=true
+      - --ui=true
+      - --master_flags=memory_limit_hard_bytes=536870912,num_cpus=2
+      - --tserver_flags=memory_limit_hard_bytes=1610612736,num_cpus=2,enable_ysql_conn_mgr=false,ysql_auth_method=scram-sha-256
+    volumes:
+      - yb1-data:/mnt/disk0
+    ports:
+      - "127.0.0.1:54331:5433"
+      - "127.0.0.1:7001:7000"
+      - "127.0.0.1:9001:9000"
+      - "127.0.0.1:15433:15433"
+    healthcheck:
+      test:
+        - CMD
+        - /home/yugabyte/postgres/bin/pg_isready
+        - -h
+        - yb-pd4-1
+        - -p
+        - "5433"
+        - -U
+        - yugabyte
+        - -d
+        - yugabyte
+        - -t
+        - "5"
+      interval: 10s
+      timeout: 7s
+      start_period: 60s
+      retries: 24
+
+  yb2:
+    <<: *node
+    container_name: yb-pd4-2
+    hostname: yb-pd4-2
+    command:
+      - bin/yugabyted
+      - start
+      - --advertise_address=yb-pd4-2
+      - --base_dir=/mnt/disk0/yb_data
+      - --background=false
+      - --cloud_location=local.riga.pc1
+      - --fault_tolerance=none
+      - --ysql_enable_auth=true
+      - --ui=false
+      - --master_flags=memory_limit_hard_bytes=536870912,num_cpus=2
+      - --tserver_flags=memory_limit_hard_bytes=1610612736,num_cpus=2,enable_ysql_conn_mgr=false,ysql_auth_method=scram-sha-256
+      - --join=yb-pd4-1
+    volumes:
+      - yb2-data:/mnt/disk0
+    ports:
+      - "127.0.0.1:54332:5433"
+      - "127.0.0.1:7002:7000"
+      - "127.0.0.1:9002:9000"
+    healthcheck:
+      test:
+        - CMD
+        - /home/yugabyte/postgres/bin/pg_isready
+        - -h
+        - yb-pd4-2
+        - -p
+        - "5433"
+        - -U
+        - yugabyte
+        - -d
+        - yugabyte
+        - -t
+        - "5"
+      interval: 10s
+      timeout: 7s
+      start_period: 60s
+      retries: 24
+
+  yb3:
+    <<: *node
+    container_name: yb-pd4-3
+    hostname: yb-pd4-3
+    command:
+      - bin/yugabyted
+      - start
+      - --advertise_address=yb-pd4-3
+      - --base_dir=/mnt/disk0/yb_data
+      - --background=false
+      - --cloud_location=local.riga.pc1
+      - --fault_tolerance=none
+      - --ysql_enable_auth=true
+      - --ui=false
+      - --master_flags=memory_limit_hard_bytes=536870912,num_cpus=2
+      - --tserver_flags=memory_limit_hard_bytes=1610612736,num_cpus=2,enable_ysql_conn_mgr=false,ysql_auth_method=scram-sha-256
+      - --join=yb-pd4-1
+    volumes:
+      - yb3-data:/mnt/disk0
+    ports:
+      - "127.0.0.1:54333:5433"
+      - "127.0.0.1:7003:7000"
+      - "127.0.0.1:9003:9000"
+    healthcheck:
+      test:
+        - CMD
+        - /home/yugabyte/postgres/bin/pg_isready
+        - -h
+        - yb-pd4-3
+        - -p
+        - "5433"
+        - -U
+        - yugabyte
+        - -d
+        - yugabyte
+        - -t
+        - "5"
+      interval: 10s
+      timeout: 7s
+      start_period: 60s
+      retries: 24
+
+networks:
+  pd4-net:
+    name: pd4-yb-net
+    driver: bridge
+
+volumes:
+  yb1-data:
+    name: pd4-yb-1-data
+  yb2-data:
+    name: pd4-yb-2-data
+  yb3-data:
+    name: pd4-yb-3-data

@@ -1,6 +1,6 @@
 # 2. praktiskais darbs. Partīciju jeb nodalījumu izmantošana
 
-Statuss: pamatdarbs pabeigts 13.12.2026.; atskaite `pd2.docx`, pašvērtējums 9/10. Papilduzdevums nav izpildīts.
+Statuss: pamatdarbs pabeigts 13.12.2026.; atskaite `ArtjomsBogatirjovs171RDB112_2pd.docx`, pašvērtējums 9/10. Papilduzdevums nav izpildīts.
 
 ## 1. Darba vide
 
@@ -75,9 +75,9 @@ Papildu indeksi pasūtījumu tabulām: vienas un tās pašas indeksētās kolonn
 
 ## 4. Atskaites un rezultātu faili
 
-`pd2.docx` ir pabeigtā atskaite ar faktiskajiem metadatiem, 11 vaicājumu variantu salīdzinājumu pirms un pēc papildu indeksiem, 22 plāniem, secinājumiem un pašvērtējumu. Datu bāzes izveides skriptā `03_particijas.sql` reference DDL ietverts `execute immediate` blokā, kā tas sekmīgi izpildīts IntelliJ konsolē.
+`ArtjomsBogatirjovs171RDB112_2pd.docx` ir pabeigtā, 19 lappušu atskaite ar faktiskajiem metadatiem, 11 vaicājumu variantu salīdzinājumu pirms un pēc papildu indeksiem, visu 22 plānu būtiskajām darbībām, četriem oriģinālo plānu ekrānattēlu fragmentiem un diviem autora IntelliJ IDEA tabulu saišu diagrammas fragmentiem, secinājumiem un pašvērtējumu. Atkārtotās plānu darbības apvienotas; pilnās 150 unikālās plānu rindas un predikāti saglabāti CSV failos. Datu bāzes izveides skriptā `03_particijas.sql` reference DDL ietverts `execute immediate` blokā, kā tas sekmīgi izpildīts IntelliJ konsolē.
 
-`results/` satur divus nemainītus autora plānu CSV eksportus ar sākotnējiem failu nosaukumiem, astoņus sakārtotus rezultātu CSV un to izcelsmes aprakstu `README.md`. Daļa rezultātu pārrakstīta no ekrānattēliem un pabeigtās atskaites. Vienādi atkārtotu plānu ieraksti izslēgti sakārtotajos CSV failos, saglabājot visas atšķirīgās plāna darbības. Vērtības nav pārmērītas. Pilnie OMF failu nosaukumi nav iekļauti pārrakstītajā tabulā. `images/` satur 27 autora iesniegtos oriģinālos ekrānattēlus, sakārtotus pēc skriptu izpildes posmiem (01–06). Attēli pārdēvēti, bet to saturs nav mainīts. Nav iekļauti attēli ar paroli, lieki dublējoši kadri un neveiksmīgie IDE parsēšanas mēģinājumi. Pilnie plāni pieejami CSV failos.
+`results/` satur divus nemainītus autora plānu CSV eksportus ar sākotnējiem failu nosaukumiem, astoņus sakārtotus rezultātu CSV un to izcelsmes aprakstu `README.md`. Daļa rezultātu pārrakstīta no ekrānattēliem un pabeigtās atskaites. Vienādi atkārtotu plānu ieraksti izslēgti sakārtotajos CSV failos, saglabājot visas atšķirīgās plāna darbības. Vērtības nav pārmērītas. Pilnie OMF failu nosaukumi nav iekļauti pārrakstītajā tabulā. `images/` satur 27 autora iesniegtos oriģinālos SQL konsoles ekrānattēlus, sakārtotus pēc skriptu izpildes posmiem (01–06), un autora IntelliJ IDEA tabulu saišu diagrammas oriģinālo ekrānattēlu `03_07_tabulu_diagramma.webp`. No pēdējā izgriezti divi atskaitē izmantotie fragmenti (`02_03_tabulu_saites.png`, `03_08_reference_saite.png`); diagrammas nav pārzīmētas. Oriģinālo ekrānattēlu saturs nav mainīts. Nav iekļauti attēli ar paroli, lieki dublējoši kadri un neveiksmīgie IDE parsēšanas mēģinājumi. Pilnie plāni pieejami CSV failos.
 
 ## 5. Avoti
 

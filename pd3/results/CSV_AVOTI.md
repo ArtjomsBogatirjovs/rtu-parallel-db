@@ -13,4 +13,13 @@ CSV izveidoti no lietotāja iesniegtajiem reālajiem IntelliJ ekrānattēliem; k
 | e1_r2.csv | e1_r2.png |
 | e1_r3.csv | e1_r3.png |
 
-`config_node1.tsv`, `config_node2.tsv`, `config_node3.tsv` un `manifest.json` ir iepriekš iegūtie konfigurācijas rezultāti no repozitorija `pd3` atzara, commit `39ff34bd0190ca2066c140798c44c1d06cb89fb9`. Nav no jauna mērīti. DML izpildes attēls neuzrāda affected rows skaitītājus; tie nav izdomāti.
+| e2_session_a.csv | e2_session_a.png |
+| e2_session_b.csv | e2_session_b.png (autocommit=1 pirms Tx:Manual ieslēgšanas) |
+| e2_r0.csv | e2_r0.png |
+| e2_r1.csv | e2_r1.png |
+| e2_r2.csv | e2_r2.png |
+| e2_r3.csv | e2_r3.png |
+| e2_b_dml.csv | e2_b_write.png un e2_b_write_log.png (DML žurnāla rindu skaitītāji) |
+| e2_reset_dml.csv | e2_reset.png (DML žurnāla rindu skaitītāji) |
+
+`config_node1.tsv`, `config_node2.tsv`, `config_node3.tsv` un `manifest.json` ir iepriekš iegūtie konfigurācijas rezultāti no repozitorija `pd3` atzara, commit `39ff34bd0190ca2066c140798c44c1d06cb89fb9`. Nav no jauna mērīti. E1 DML izpildes attēls neuzrāda affected rows skaitītājus; tie nav izdomāti. E2 B diagnostikā autocommit=1 ir faktiskā vērtība pirms režīma pārslēgšanas; žurnālā pirms start transaction redzams Manual transaction mode ON. Atsevišķs autocommit vaicājums pēc pārslēgšanas nav iesniegts. E2 reset affected rows neapliecina, ka id=3 vērtība mainījās; skaitītājs ir klienta paziņojums.

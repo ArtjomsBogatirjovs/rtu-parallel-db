@@ -1,8 +1,7 @@
 -- PD1 / FREEPDB1; pašreizējā shēma PD1; Tx: Manual.
--- A1 -> A2 -> Q23 -> Q24 -> A3.
--- A1, A2 un indeksu izveidi izpildīt tikai vienreiz. Esošās heap un IOT tabulas nemainīt.
+-- Heš-klastera izveide un aizpildīšana no esošajām heap tabulām.
 
--- A1. Divu tabulu heš-klasteris. SIZE: vietas plāns vienai heš-vērtībai.
+-- Divu tabulu heš-klasteris. SIZE: vietas plāns vienai heš-vērtībai.
 -- 2000 klientu, 50 pasūtījumi katram. HASHKEYS 2003 ir izvēlēts pirmskaitlis.
 -- Šis ir hash cluster, nevis indexed cluster: create index ... on cluster nav vajadzīgs.
 create cluster pd1.klientu_pasutijumu_hash (klienta_id number(6))
@@ -35,7 +34,7 @@ create table pd1.pasutijumi_hash (
 )
 cluster pd1.klientu_pasutijumu_hash (klienta_id);
 
--- A2. Kopē tos pašus testa datus. Apskate nav obligāta un nav jāeksportē.
+-- Heš-klastera tabulu dati ir esošo testa datu kopija.
 select * from pd1.klienti_heap;
 
 insert into pd1.klienti_hash (klienta_id, nosaukums, pilseta)
@@ -51,7 +50,7 @@ from pd1.pasutijumi_heap;
 
 commit;
 
--- Q23. Rindu skaits: 2000 un 100000. Saglabāt tabulas rezultātu.
+-- Q23. Heš-klastera tabulu rindu skaits.
 select * from pd1.klienti_hash;
 select * from pd1.pasutijumi_hash;
 
@@ -59,7 +58,7 @@ select 'KLIENTI_HASH' as tabula, count(*) as rindu_skaits from pd1.klienti_hash
 union all
 select 'PASUTIJUMI_HASH', count(*) from pd1.pasutijumi_hash;
 
--- Q24. Visu kolonnu salīdzinājums: jāiegūst četras nulles.
+-- Q24. Visu kolonnu salīdzinājums; 0 atšķirīgas rindas apzīmē datu sakritību.
 select * from pd1.klienti_heap;
 select * from pd1.klienti_hash;
 select * from pd1.pasutijumi_heap;
@@ -97,7 +96,7 @@ from (
     from pd1.pasutijumi_heap
 );
 
--- A3. Papildu indeksu izveide un statistikas apkopošana.
+-- Papildu indeksu izveide un statistikas apkopošana.
 -- Divi papildu indeksi; primāro atslēgu indeksi jau pastāv.
 create index pd1.ix_klienti_heap_nos
     on pd1.klienti_heap (nosaukums) tablespace users;

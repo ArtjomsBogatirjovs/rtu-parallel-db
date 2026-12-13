@@ -1,5 +1,5 @@
 -- PD1 / FREEPDB1. Četri salīdzināmi vaicājumi, trīs pilni faktiskie plāni.
--- Izpildīt secīgi C1, P1, C2, P2, C3, P3, C4, M7. Katru vienreiz.
+-- P1-P3 attiecas uz atbilstošo C1-C3 vaicājumu pēdējo izpildi.
 -- COST ir optimizatora novērtējums; buffer_gets ir faktiskie loģiskie lasījumi.
 -- Fiziskos lasījumus ietekmē kešatmiņas stāvoklis.
 

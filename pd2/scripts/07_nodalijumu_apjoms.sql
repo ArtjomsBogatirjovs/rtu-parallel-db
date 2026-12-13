@@ -1,5 +1,5 @@
 -- PD2: sākotnējā ekstenta lieluma ietekme uz nodalījumu izmantošanu.
--- 1. Izveido tabulas un ievieto tos pašus testa datus. Izpilda vienu reizi.
+-- Tabulu kopijas ar tiem pašiem testa datiem un mazāku sākotnējo ekstentu.
 create table pasutijumi_range_small (
     id number(9) not null,
     klienta_id number(6) not null,
@@ -101,7 +101,7 @@ begin
 end;
 /
 
--- 2. 09_ekstenti.csv: faktiskais pirmā ekstenta un visu piešķirto ekstentu apjoms.
+-- 09_ekstenti.csv: faktiskais pirmā ekstenta un visu piešķirto ekstentu apjoms.
 -- BLOCKS no tabulu statistikas un piešķirtie bloki nav viens un tas pats rādītājs.
 with apjoms as (
     select segment_name, partition_name, tablespace_name,
@@ -137,11 +137,11 @@ where a.segment_name = s.table_name
   and nvl(a.partition_name, '-') = nvl(s.partition_name, '-')
 order by a.segment_name, a.partition_name;
 
--- 3. Vaicājumu plāni ar mazāku sākotnējo ekstentu.
+-- Vaicājumu plāni ar mazāku sākotnējo ekstentu.
 -- Jaunajām tabulām ir tikai primāro atslēgu indeksi.
 -- Heap kontrolvaicājumos un klienti tabulā ar no_index izslēdz tikai
 -- iepriekš izveidotos papildu indeksus; primāro atslēgu indeksi paliek pieejami.
--- Nepārslēgt sesiju starp explain plan un abiem noslēguma select vaicājumiem.
+-- Plāni un noslēguma vaicājumi izmanto vienas sesijas PLAN_TABLE datus.
 alter session set optimizer_mode = all_rows;
 alter session disable parallel query;
 
@@ -218,7 +218,7 @@ where p.klienta_id = k.id
   and k.reg_datums >= date '2024-04-01'
   and k.reg_datums < date '2024-07-01';
 
--- 4. 10_cost_mazs.csv: faktiskie agregāti un katra atsevišķā plāna COST.
+-- 10_cost_mazs.csv: faktiskie agregāti un katra atsevišķā plāna COST.
 with jaunakie_plani as (
     select statement_id, max(plan_id) as plan_id
     from plan_table
@@ -323,7 +323,7 @@ where r.statement_id = j.statement_id
   and p.plan_id = j.plan_id and p.id = 0
 order by r.statement_id;
 
--- 5. 11_plani_mazs.csv: visas plānu darbības un predikāti.
+-- 11_plani_mazs.csv: visas plānu darbības un predikāti.
 with jaunakie_plani as (
     select statement_id, max(plan_id) as plan_id
     from plan_table

@@ -1,6 +1,5 @@
--- A1 (node1), tikai pēc abu iepriekšējo tranzakciju pabeigšanas.
--- Atjauno vienīgi eksperimenta tabulas sākumvērtības.
--- Izpildīt pirms E2, E3 un E4; pirms E1 dati jau ir ievadīti.
+-- Sākumstāvokļa atjaunošana node1 ārpus aktīvām A/B tranzakcijām.
+-- Maina tikai eksperimenta tabulas pd3.krajumi datus.
 set session transaction isolation level read committed;
 set session group_replication_consistency = 'AFTER';
 set session wait_timeout = 600;

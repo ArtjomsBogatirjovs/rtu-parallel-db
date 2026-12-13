@@ -1,5 +1,5 @@
 -- PD2: pēc papildu indeksu izveides.
--- Nepārslēgt sesiju starp explain plan un abiem select vaicājumiem.
+-- Plāni un noslēguma vaicājumi izmanto vienas sesijas PLAN_TABLE datus.
 alter session set optimizer_mode = all_rows;
 alter session disable parallel query;
 

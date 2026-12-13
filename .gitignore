@@ -7,9 +7,12 @@
 .idea/
 *.iml
 
-# Word pagaidu faili
+# Word pagaidu faili un melnraksti
 ~$*.docx
 *.tmp
+
+# Projekta darba piezīmes
+02_DARBA_STAVOKLIS*.md
 
 # Operētājsistēmas palīgfaili
 Thumbs.db

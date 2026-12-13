@@ -1,5 +1,4 @@
 -- PD1 / FREEPDB1. Shēmas objektu un bloku metadati.
--- Izpildīt M1–M4 pa vienam, pēc tam visu B bloku.
 
 -- M1. Heš-klasteris un abas tajā esošās tabulas.
 
@@ -12,7 +11,7 @@ where c.cluster_name = t.cluster_name
 order by t.table_name;
 
 -- M2. Tabulu organizācija un bloku parametri.
--- IOT un klastera tabulas neuztvert kā atsevišķus TABLE segmentus.
+-- IOT un klastera tabulas nav atsevišķi TABLE segmenti.
 
 select table_name, iot_type, cluster_name, tablespace_name,
        num_rows, blocks, pct_free, ini_trans
@@ -42,7 +41,7 @@ where tablespace_name = 'USERS'
 order by segment_type, segment_name;
 
 -- B. Segmentu aizņemtā un brīvā vieta.
--- Ieslēgt Enable DBMS_OUTPUT, izpildīt visu declare ... end;.
+-- PL/SQL bloka rezultāts tiek izvadīts ar DBMS_OUTPUT.
 -- FS1–FS4: attiecīgi 0–25%, 25–50%, 50–75%, 75–100% brīvas vietas.
 -- Neizmantotie bloki virs HWM un brīvās vietas kategorijas zem HWM
 -- nav viens un tas pats; vadības bloki FS kategorijās nav ieskaitīti.

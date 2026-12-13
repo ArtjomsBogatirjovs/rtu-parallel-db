@@ -50,7 +50,7 @@ partition by range (reg_datums)
     partition q4 values less than (maxvalue) tablespace pd2_ts1
 );
 
--- Atsauces nodalījumu izveide, apejot IDE SQL parsētāja kļūdu.
+-- Atsauces nodalījumu DDL dinamiskā SQL blokā.
 begin
     execute immediate '
         create table pasutijumi_ref (

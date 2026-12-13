@@ -1,4 +1,4 @@
--- Root, katrā mezglā pēc grupas izveides. Saglabā faktisko konfigurāciju.
+-- Mezglu faktiskās konfigurācijas parametri; root, katra mezgla lokālā sesija.
 show global variables where variable_name in (
     'version', 'version_comment', 'hostname',
     'server_id', 'server_uuid', 'port',

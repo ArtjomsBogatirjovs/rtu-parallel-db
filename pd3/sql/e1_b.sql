@@ -1,7 +1,7 @@
 -- E1: B1 (node1), pd3_lab, Tx:Manual.
--- Izpildīt TIKAI pa numurētiem blokiem, pamīšus ar A.
+-- Atsevišķas sesijas SQL; A/B kopīgā hronoloģija dokumentēta atskaitē.
 
--- 2. B: iestatījumi pirms tranzakcijas; saglabāt sesijas rezultātu.
+-- Sesijas izolācija, replikācijas saskaņotība un savienojuma identitāte.
 set session transaction isolation level read committed;
 set session group_replication_consistency = 'AFTER';
 set session wait_timeout = 600;
@@ -14,12 +14,12 @@ select @@hostname as mezgls,
        @@session.group_replication_consistency as gr_consistency,
        @@session.autocommit as autocommit;
 
--- 4. B: sākums, esošās rindas izmaiņa un jauna rinda. Bez commit!
+-- B tranzakcija: esošās rindas atjauninājums un atbilstošas rindas ievietošana.
 start transaction;
 update pd3.krajumi set daudzums = 150
 where id = 1;
 insert into pd3.krajumi (id, grupa, daudzums)
 values (4, 1, 400);
 
--- 6. B: apstiprināt tikai pēc A R1 nolasīšanas.
+-- B izmaiņu apstiprināšana pēc A lasījuma R1.
 commit;

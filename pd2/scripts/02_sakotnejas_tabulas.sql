@@ -18,8 +18,8 @@ create table pasutijumi (
         references klienti (id)
 ) tablespace pd2_ts1;
 
--- Vienreiz ģenerējam sintētiskus datus ar fiksētu sākumvērtību.
--- Klientu reģistrācijas datumi ir 2024. gadā, pasūtījumi – 2025. gadā.
+-- Sintētisko datu ģenerēšana ar fiksētu sākumvērtību.
+-- Klientu reģistrācijas datumi ir 2024. gadā, pasūtījumi - 2025. gadā.
 begin
     dbms_random.seed(202602);
     for i in 1..1000 loop

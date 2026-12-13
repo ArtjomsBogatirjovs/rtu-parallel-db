@@ -1,7 +1,7 @@
 -- 1. praktiskais darbs. Tabula ar indeksa organizāciju (IOT).
 -- Savienojums: PD1; lietotājs un shēma PD1; pakalpojums FREEPDB1.
 
--- A. Saglabāt tās pašas kolonnas un atslēgu kā pasutijumi_heap.
+-- IOT kolonnas un atslēga atbilst pasutijumi_heap struktūrai.
 -- Atšķirība: organization index, nevis organization heap.
 create table pd1.pasutijumi_iot (
     klienta_id number(6) not null,
@@ -23,7 +23,7 @@ organization index
 pctfree 10
 tablespace users;
 
--- B. Kopēt esošos datus; jaunus testa datus neģenerēt.
+-- Esošās datu kopas pārnešana no pasutijumi_heap uz IOT.
 select *
 from pd1.pasutijumi_heap;
 
@@ -48,8 +48,8 @@ union all
 select 'PASUTIJUMI_IOT' as tabula, count(*) as rindu_skaits
 from pd1.pasutijumi_iot;
 
--- Q20. Salīdzināt visas kolonnas abos virzienos, ne tikai rindu skaitu.
--- Primārās atslēgas nepieļauj dublikātus; abiem rezultātiem jābūt 0.
+-- Q20. Visu kolonnu satura salīdzinājums abos virzienos.
+-- Primārās atslēgas nepieļauj dublikātus; 0 atšķirīgas rindas apzīmē datu sakritību.
 select * from pd1.pasutijumi_heap;
 
 select * from pd1.pasutijumi_iot;

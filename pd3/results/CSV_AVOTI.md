@@ -1,6 +1,6 @@
 # CSV datu izcelsme
 
-CSV izveidoti no lietotāja iesniegtajiem reālajiem IntelliJ ekrānattēliem; kolonnu secība un vērtības saglabātas. Tie nav tieši no klienta eksportēti faili. Katrs PNG ir iesniegtā WebP attēla pārkodējums bez pikseļu izmaiņām.
+CSV sagatavoti, pārrakstot autora IntelliJ IDEA ekrānattēlos redzamos rezultātus. Kolonnu secība un vērtības saglabātas; tie nav tieši no datu bāzes klienta eksportēti faili. PNG attēli ir sākotnējo WebP ekrānattēlu pārkodējumi bez pikseļu izmaiņām.
 
 | CSV | Avota attēls |
 |---|---|
@@ -42,8 +42,12 @@ CSV izveidoti no lietotāja iesniegtajiem reālajiem IntelliJ ekrānattēliem; k
 | e4_reset_dml.csv | e4_reset.png (DELETE pabeigts bez redzama affected rows skaitītāja) |
 | group_after_e4.csv | 03_group_after.png |
 
-`config_node1.tsv`, `config_node2.tsv`, `config_node3.tsv` un `manifest.json` ir iepriekš iegūtie konfigurācijas rezultāti no repozitorija `pd3` atzara, commit `39ff34bd0190ca2066c140798c44c1d06cb89fb9`. Nav no jauna mērīti. E1 DML izpildes attēls neuzrāda affected rows skaitītājus; tie nav izdomāti. E2 B diagnostikā autocommit=1 ir faktiskā vērtība pirms režīma pārslēgšanas; žurnālā pirms start transaction redzams Manual transaction mode ON. Atsevišķs autocommit vaicājums pēc pārslēgšanas nav iesniegts. E2 reset affected rows neapliecina, ka id=3 vērtība mainījās; skaitītājs ir klienta paziņojums.
+## Konfigurācijas dati
 
-E3 reset affected rows skaitītāji ir klienta faktiskie paziņojumi; id=3 update skaitītājs nenozīmē, ka tā vērtība mainījās.
+`config_node1.tsv`, `config_node2.tsv`, `config_node3.tsv` un `manifest.json` dokumentē sākotnējo vidi. Avots - repozitorija `pd3` atzara commit `39ff34bd0190ca2066c140798c44c1d06cb89fb9`.
 
-E4 reset DELETE affected_rows ir tukšs, jo klienta žurnālā nav skaitliskas vērtības; pabeigšana ir fiksēta.
+## Datu interpretācijas piezīmes
+
+E1 DML attēlā nav redzami klienta `affected rows` skaitītāji. E2 B sesijas diagnostikā `autocommit=1` ir faktiskā vērtība pirms režīma pārslēgšanas; žurnālā pirms `start transaction` redzams `Manual transaction mode ON`. Atsevišķs skaitlisks mērījums pēc pārslēgšanas nav pieejams.
+
+E2 un E3 sākumstāvokļa atjaunošanas `affected rows` vērtības ir klienta paziņojumi; `id=3` UPDATE skaitītājs neapliecina, ka rindas vērtība mainījās. E4 atjaunošanas DELETE `affected_rows` lauks ir tukšs, jo žurnālā redzama komandas pabeigšana bez skaitliskas vērtības.

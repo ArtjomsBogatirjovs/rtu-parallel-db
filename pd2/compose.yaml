@@ -1,0 +1,14 @@
+name: pd2
+services:
+  oracle:
+    image: container-registry.oracle.com/database/free:23.26.3.0-amd64
+    container_name: oracle-pd2
+    ports:
+      - "127.0.0.1:1522:1521"
+    environment:
+      ORACLE_PWD: "${ORACLE_PWD:?Noradiet ORACLE_PWD .env faila}"
+    volumes:
+      - oracle-pd2-data:/opt/oracle/oradata
+volumes:
+  oracle-pd2-data:
+    name: oracle-pd2-data

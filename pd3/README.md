@@ -1,145 +1,145 @@
 # 3. praktiskais darbs - Tranzakcijas
 
-**Statuss:** izpildes komplekts, faktiskie rezultāti vēl nav iegūti. SQL un konfigurācija pārbaudīti statiski pēc MySQL 8.4 dokumentācijas; Docker un MySQL šajā sagatavošanas vidē netika palaisti.
+**Statuss:** darba vide sagatavota; eksperimenti E1-E4 vēl jāizpilda.
 
-## 1. Darba vide un uzdevuma segums
+MySQL Community Server 8.4.13 (attēls `mysql:8.4.13.1`), InnoDB, Group Replication multi-primary, XCom. Trīs aktīvi SQL serveri ar atsevišķiem datu sējumiem vienā datorā.
 
-MySQL Community Server 8.4 LTS, InnoDB, Group Replication multi-primary, XCom. Trīs `mysqld` procesi trīs Linux/amd64 konteineros vienā datorā. Katrai instancei savs datu sējums. Tā ir viena loģiski replicēta datu bāze, nevis koplietots Oracle RAC disks un nevis trīs nesaistītas datu bāzes. PD1/PD2 un to sējumi netiek mainīti. Nav jāinstalē cita DBS.
+## 1. MySQL palaišana
 
-| Uzdevuma punkts | Darbība | Faktiskais pierādījums |
-|---|---|---|
-| Ievads | ACID un zaudētā atjaunojuma skaidrojums; B izmaiņas vienā tranzakcijā | DDL, commit, teorētiskā analīze, nevis nepārbaudīts avāriju tests |
-| 1 | E1-E3: RU/RC/RR, B vienmēr RC | Četri A lasījumi katrā eksperimentā un abu sesiju identitāte |
-| 2 | E1-E4 hronoloģiskie protokoli | Četru kolonnu tabulas Word dokumentā |
-| 3 | B update un insert; A R0-R3 ar vienādu predikātu | Pirms/pēc B commit un pēc A commit; triju parādību novērtējums |
-| 4.1 | Divas fiziski neatkarīgas sesijas node1 | Atšķirīgi connection_id, vienāds server_uuid |
-| 4.2 | E4: A node1, B node2 | Trīs ONLINE PRIMARY; atšķirīgi UUID, abas rakstīšanas un abu mezglu gala dati |
-| 5 | InnoDB MVCC, grupas sertifikācija un AFTER | Konfigurācija, A/B soļi, skaidrojums |
-| 6 | Rezultātu salīdzinājums, analīze, secinājumi | Faktiskie dati, attēli, sešu kritēriju pašvērtējums |
+Mapē `pd3` izveido `.env` pēc `.env.example` un norāda trīs atšķirīgas lokālās paroles (20-64 burti, cipari vai `_`). Paroles neiekļauj Git.
 
-4.2. punkts interpretēts kā atsevišķa vairāku instanču demonstrācija. Pasniedzējs šo interpretāciju nav atsevišķi apstiprinājis. Ja prasība ir precizēta (piem., katrs eksperiments dažādās instancēs vai koplietota fiziskā krātuve), pirms instalēšanas jāsaskaņo risinājums. SERIALIZABLE nav nepieciešams; stingrās multi-primary pārbaudes paliek ieslēgtas.
+Pirmreizējai palaišanai:
 
-## 2. Vienreizēja instalēšana (Windows PowerShell)
-
-Atver PowerShell mapē `pd3` (tajā atrodas `compose.yaml`). Docker Desktop jau darbojas Linux konteineru režīmā. Nelieto citu praktisko darbu Compose failus.
-
-```powershell
-Copy-Item .env.example .env
-notepad .env
+```sh
+docker compose pull
+docker compose up -d --wait
 ```
 
-Aizpilda visas trīs vērtības ar **atšķirīgām nejaušām 20-64 simbolu parolēm**, izmantojot burtus, ciparus un `_` (bez pēdiņām, atstarpēm). Piemēram, katrai parolei var lokāli ģenerēt jaunu vērtību ar `[guid]::NewGuid().ToString('N')`.
+Jau izveidotu konteineru palaišanai:
 
-## 3. IntelliJ IDEA Ultimate - savienojumi
+```sh
+docker compose start
+```
 
-Database > Data Source > MySQL (MySQL Connector/J, nepieciešamības gadījumā Download missing driver files). SQL dialect: MySQL. Trīs atsevišķi Data Source, nevis divas cilnes ar vienu fizisku sesiju. Data Source > Advanced: `sslMode=REQUIRED`, `connectTimeout=10000`, `autoReconnect=false`, `socketTimeout=0` (servera gaidīšanas robežas iestatītas SQL). Ja cilnē SSH/SSL ir SSL iestatījums, saskaņot ar `REQUIRED`; neieslēgt CA/hosta verifikāciju pašparakstītajam laboratorijas sertifikātam. Neieslēgt failover/load balancing vai automātisku atkārtotu savienošanos.
+Compose failā ir fiksēts MySQL linux/amd64 attēla digest. Pēc serveru pilnīgas apturēšanas grupas atjaunošanai jāizmanto [Restarting a Group](https://dev.mysql.com/doc/refman/8.4/en/group-replication-restarting-group.html). Sākotnējo inicializāciju neatkārto. Eksperimentu laikā konteinerus neaptur.
 
-| Data Source / konsole | Host | Port | Database | User |
-|---|---|---:|---|---|
-| PD3_A1 / A1 | 127.0.0.1 | 33061 | pd3 | pd3_lab |
-| PD3_B1 / B1 | 127.0.0.1 | 33061 | pd3 | pd3_lab |
-| PD3_B2 / B2 | 127.0.0.1 | 33062 | pd3 | pd3_lab |
+## 2. Datu bāzes inicializācija ar SQL
 
-Visiem parole `PD3_LAB_PASSWORD` no `.env`, nevis root/recovery parole. Node3 aktīvs SQL ports 33063, bet eksperimentos nav nepieciešama trešā darba sesija. Test Connection katram Data Source. Atver atsevišķu Query Console katram. **Tx:Manual** katrā, atspējot Single session mode, ja tas saista citas konsoles ar to pašu sesiju; katra eksperimenta failu izpildīt konkrētajā konsolē (piem., atvērt failu un piesaistīt konkrētajai konsolei/sesijai vai iekopēt blokus konsolē). Nedrīkst izmantot Run SQL Script visam A/B failam, jo tas izpildīs darbības nepareizā secībā. Izolāciju iestata SQL, nevis maina IDE izolācijas izvēlni eksperimenta vidū. Neizmanto tabulu datu redaktora Submit/Commit, auto-commit pārslēgšanu, DDL, reconnect, rollback vai commit ārpus norādītā soļa.
+Šīs darbības nepieciešamas tikai jaunas, vēl neinicializētas PD3 grupas izveidei. Ja grupa un tabula jau izveidota, pāriet uz 3. sadaļu.
 
-Jaunā konsolē pirms pirmā bloka jābūt bez aktīvas tranzakcijas. `@@session.autocommit` pēc iestatījumu bloka jābūt 0; A/B `connection_id` node1 jāatšķiras. E4 jāsakrīt grupas konfigurācijai, bet A1 un B2 `server_uuid` jāatšķiras. Savienojumu numuri dažādos serveros drīkst sakrist. Ja nepareizs līmenis, autocommit, UUID vai mainījusies sesija, apstājas pirms tālākām darbībām; neizdara secinājumus no nepilnīga eksperimenta.
+Administrēšanai izmanto lokālo MySQL klientu attiecīgajā konteinerā:
 
-Pirms E1 izpilda `04_group.sql` konsolē A1. Jābūt trim rindām ar ONLINE, PRIMARY, trim atšķirīgiem `member_id`, vienādu versiju un XCom. Saglabā grupas ekrānattēlu. `rollback;` A1 pēc metadatu lasīšanas (lai nākamais iestatījums noteikti būtu ārpus iepriekšējās tranzakcijas). Pārbaudīt vienreiz saglabātās `config_nodeN.tsv` vērtības: grupas UUID vienāds, server UUID/ID atšķirīgi, bootstrap OFF, single_primary OFF, enforce_update_everywhere_checks ON, read_only un super_read_only OFF, GTID ON, ROW, log_replica_updates ON. Faktisko `version` lietot atskaitē.
+```sh
+docker compose exec node1 mysql -uroot -p
+docker compose exec node2 mysql -uroot -p
+docker compose exec node3 mysql -uroot -p
+```
 
-## 4. Dati un eksperimenti
+Katru komandu izpilda atsevišķā terminālī. Root parole - `PD3_ROOT_PASSWORD`. SQL failu priekšrakstus izpilda attiecīgajā MySQL sesijā; paroles vietturus aizstāj tikai lokālajā izpildāmajā tekstā: `@RECOVERY_PASSWORD@` ar `PD3_RECOVERY_PASSWORD`, `@LAB_PASSWORD@` ar `PD3_LAB_PASSWORD`.
 
-Tabula `pd3.krajumi`: `id` - primārā atslēga, `grupa` - atlases kategorija, `daudzums` - krājuma daudzums, vesels nenegatīvs skaitlis. Sākuma rindas: (1,1,100), (2,1,200), (3,2,300). B atjaunina id=1 līdz 150 un ievieto (4,1,400) vienā tranzakcijā; A atlasa tikai `grupa=1` ar `order by id`. E4 A papildus atjaunina id=3 līdz 350 (ārpus predikāta). Nav ārējo atslēgu un sekundāro indeksu. Nav nepieciešams liels datu apjoms vai ER diagramma.
-
-### E1-E3 - divas sesijas vienā mezglā
-
-| Eksperiments | A fails (A1) | B fails (B1) | A izolācija | B izolācija |
-|---|---|---|---|---|
-| E1 | e1_a.sql | e1_b.sql | RU | RC |
-| E2 | e2_a.sql | e2_b.sql | RC | RC |
-| E3 | e3_a.sql | e3_b.sql | RR | RC |
-
-Pirms E2 un E3 (un vēlāk E4) izpilda visu `05_reset.sql` tikai A1 pēc abu sesiju sekmīga commit/rollback. Tas atjauno id=1 un id=3 vērtības un dzēš tikai eksperimenta rindu id=4. `AFTER` jāiestata pirms reset tranzakcijas; turpināt tikai pēc sekmīga commit. Pirms E1 reset nav vajadzīgs. Sākuma R0 lasījums katrā eksperimentā ir arī vienādo sākuma datu pierādījums.
-
-Katram E1-E3 izpildīt atzīmētos blokus tieši šādā secībā. Atlasīt bloku (nevis visu failu) un Ctrl+Enter, izpildot atlasītos priekšrakstus secīgi. Ja IDE jautā, izvēlēties atlasīto priekšrakstu izpildi. Pēc katra bloka sagaidīt pabeigšanu, pirms pārslēgties uz otru konsoli. Blokos ar SELECT un tam sekojošu commit izpildīt priekšrakstus secīgi pa vienam: saglabāt SELECT rezultātu pirms commit un tad obligāti pabeigt bloku ar commit.
-
-| Solis | Konsole | Darbība |
-|---:|---|---|
-| 1 | A1 | Iestatījumi un sesijas rezultāts |
-| 2 | B1 | Iestatījumi un sesijas rezultāts |
-| 3 | A1 | start transaction; R0 sākuma lasījums |
-| 4 | B1 | start transaction; update un insert, **bez commit** |
-| 5 | A1 | R1, kamēr B nav apstiprināta |
-| 6 | B1 | commit; sagaidīt sekmīgu atgriešanos |
-| 7 | A1 | R2, A vēl tajā pašā tranzakcijā |
-| 8 | A1 | commit |
-| 9 | A1 | start transaction; R3; commit |
-
-A `EVENTUAL`, B `AFTER` visos trijos eksperimentos; mainās tikai A izolācijas līmenis. B `AFTER` nodrošina replicētu sākuma stāvokli nākamajām darbībām, bet lokālās A lasīšanas semantiku nosaka InnoDB. Parastais SELECT nav `for update` vai `for share`. A `RR` R0 nosaka snapshot, līdz A commit. R3 nav anomālija, jo sākas cita tranzakcija.
-
-### E4 - divi aktīvi mezgli
-
-Pēc E3 pabeigšanas atjaunot sākuma datus ar `05_reset.sql` A1. `e4_a.sql` izpilda A1, `e4_b.sql` - B2 (nevis B1). Abi RC un AFTER pirms sākuma. Secība:
-
-| Solis | Konsole | Darbība |
-|---:|---|---|
-| 1 | A1 | A iestatījumi un identitāte |
-| 2 | B2 | B iestatījumi un identitāte |
-| 3 | A1 | start transaction; R0 |
-| 4 | B2 | start transaction; update id=1, insert id=4; bez commit |
-| 5 | A1 | update id=3 (B vēl atvērta) |
-| 6 | B2 | select id=3 - vai A izmaiņa pirms commit ir redzama? |
-| 7 | A1 | R1, B vēl bez commit |
-| 8 | B2 | commit; sagaidīt sekmīgu atgriešanos |
-| 9 | A1 | R2 (A vēl atvērta) |
-| 10 | A1 | commit; sagaidīt sekmīgu atgriešanos |
-| 11 | A1 | start transaction; R3; commit |
-| 12 | A1 | Gala dati par id 1-4 jaunā tranzakcijā; commit |
-| 13 | B2 | Gala dati par id 1-4 jaunā tranzakcijā; commit |
-
-`AFTER` ir replikācijas sinhronizācijas garantija, nevis SQL izolācijas līmenis. B izmaiņas sāk izplatīties grupā commit fāzē. B commit gaida, līdz izmaiņas ir pielietotas uz pārējiem dalībniekiem. A tajā brīdī jau ir atvērta, bet bloķē tikai id=3; B raksta id=1/4, nav konfliktējošas PK rakstīšanas, un A parastais RC SELECT nebloķē šīs rindas. Tāpēc B commit var pabeigties pirms A commit. A R2 kā jauns RC priekšraksts pēc B sekmīga commit var lasīt B apstiprināto versiju. Pēc A commit abi gala lasījumi ietver A un B rakstīšanas. AFTER ietekmē arī citas sesijas, kas sāk tranzakciju commit pielietošanas laikā; šajā grafikā nākamais lasījums sākas tikai pēc sekmīga commit. Nav pieņēmuma par vienu globālu RR snapshot vai globālām InnoDB slēdzenēm. Neizmantot `sleep` replikācijas redzamības pierādīšanai.
-
-Pēc E4 vēlreiz izpildīt `04_group.sql` A1, fiksēt faktisko grupas stāvokli un `rollback;`. Tas pierāda, ka E4 beigās grupa nav zaudējusi dalībnieku.
-
-### Paredzamie rezultāti (NAV mērījumi)
-
-Rindu pieraksts zemāk ir `(id, grupa, daudzums)`. P = (1,1,100), (2,1,200). Q = (1,1,150), (2,1,200), (4,1,400).
-
-| Eksperiments | R0 | R1 pirms B commit | R2 pēc B commit, pirms A commit | R3 jaunā tranzakcijā |
-|---|---|---|---|---|
-| E1 RU | P | Q | Q | Q |
-| E2 RC | P | P | Q | Q |
-| E3 RR | P | P | P | Q |
-| E4 RC | P | P | Q | Q |
-
-Dirty read: R1 satur B vēl neapstiprinātās izmaiņas. Non-repeatable read: R0 un R2 atšķiras esošās rindas id=1 vērtība. Phantom read: R0 un R2 atšķiras atgriezto PK kopa (id=4 parādās). RU gadījumā R1 neapstiprinātā jaunā rinda ir arī netīrs lasījums; klasiskā fantoma pārbaude balstās uz R0/R2. E4 6. solī B sagaida (3,2,300); 12. un 13. solī sagaida Q un (3,2,350), sakārtotus pēc id. Ja faktiskie rezultāti atšķiras, saglabāt tos, neveikt pielāgojumus, lai tie sakristu ar prognozi.
-
-### Kļūdas un gaidīšana
-
-Iestatīti `innodb_lock_wait_timeout=15` s, `lock_wait_timeout=30` s, `wait_timeout=600` s (arī GR sinhronizācijas gaidīšanai). Nenoturēt konsoli dīkstāvē ilgāk par 10 minūtēm. JDBC savienojuma laika limits 10 s; socket timeout 0, lai nepārrautu commit ar nezināmu iznākumu. Negaidīta bloķēšanās, sertifikācijas konflikts, servera kļūda vai atvienošana: apturēt secību, saglabāt soļa numuru un kļūdas kodu/tekstu (ekrānattēlu, ja kļūda ir eksperimenta rezultāts). Ja komanda vēl darbojas, neizpildīt nākamos soļus un sagaidīt tās kļūdu/atgriešanos. Ja savienojumi pieejami un nav aktīvas gaidīšanas komandas, abās attiecīgajās konsolēs `rollback;` (lock timeout var atcelt tikai vienu priekšrakstu). Ja commit atgriezās ar kļūdu vai savienojums pārtrūka, nedrīkst pieņemt, ka nekas nav fiksēts; jānoskaidro faktiskais stāvoklis pirms reset. Neatkārtot sekmīgu instalēšanu, DDL, atsevišķus update/insert vai commit pēc kļūdas. Tikai pēc stāvokļa noskaidrošanas un abu tranzakciju pabeigšanas var atjaunot datus un atkārtot konkrēto eksperimentu. Nav paredzēta mākslīga konflikta vai avārijas izraisīšana.
-
-## 5. Rezultāti un attēli (pirms nākamā soļa)
-
-Saglabāt rezultātus pirms atkārtotas vaicājuma izpildes (neizmantot Refresh, jo tas var izpildīt citu lasījumu). IntelliJ rezultātu režģī Export Data / CSV ar kolonnu virsrakstiem un visām rindām. E1-E4 katram saglabāt R0, R1, R2, R3 attiecīgi `results/eN_r0.csv`, `eN_r1.csv`, `eN_r2.csv`, `eN_r3.csv`. E4 papildus `results/e4_b_id3.csv` (6. solis), `results/e4_final_a.csv` (12), `results/e4_final_b.csv` (13). Aizpildīt `results/novērojumi.md` ar DML ietekmēto rindu skaitu, commit sekmēm un atkāpēm; nefabricēt rezultātus. Pēc instalēšanas saglabāt automātiski iegūtos `manifest.json` un `config_node1.tsv`-`config_node3.tsv`.
-
-| Attēls mapē images/ | Kad un kas redzams |
+| SQL fails | Izpildes vieta un kārtība |
 |---|---|
-| `01_docker.png` | Pēc instalēšanas, Docker Desktop Compose pd3 (trīs mysql-pd3 konteineri, porti, stāvoklis) vai PowerShell `docker compose ps` |
-| `02_group.png` | Pirms E1, `04_group.sql`: member_host, member_id, state, role, version, stack, visi 3 mezgli |
-| `eN_sessions.png` (N=1-4) | Pēc 1.-2. soļa: abu konsolu rezultāti, mezgls, server_uuid, connection_id, izolacija, gr_consistency, autocommit; ja neietilpst vienā attēlā, `eN_session_a.png` un `eN_session_b.png` |
-| `e1_r0.png` | E1 3. solis: sākotnējais SELECT un divas rindas pirms B izmaiņām |
-| `eN_r1.png` | E1-E3 5. solis, E4 7. solis: SELECT un rezultāts, B vēl nav izpildījusi commit |
-| `eN_r2.png` | E1-E3 7. solis, E4 9. solis: tas pats SELECT un rezultāts pēc B commit, A vēl bez commit |
-| `e4_final.png` | Pēc 12.-13. soļa: A1 un B2 gala rezultāti, redzami konsolu nosaukumi un visas 4 rindas; ja nepieciešams divi faili `e4_final_a.png`, `e4_final_b.png` |
-| `03_group_after.png` | Pēc E4, `04_group.sql`: trīs ONLINE PRIMARY |
-| `eN_error.png` (tikai ja bija kļūda) | Faktiskais kļūdas kods/teksts un izpildītais solis |
+| `sql/01_recovery.sql` | Vienreiz katrā mezglā (root). Izveido atkopšanas lietotāju. |
+| `sql/02_start_group.sql` | A bloks tikai node1; pēc tam B bloks node2 un node3 secīgi. Pirms nākamā mezgla pievienošanas sagaida 1, 2 un 3 ONLINE PRIMARY rindas no `04_group.sql`. |
+| `sql/03_schema.sql` | A bloks vienreiz node1, kad visi trīs mezgli ir ONLINE PRIMARY. Izveido datu bāzi, tabulu, darba lietotāju un sākuma datus. B bloks node2 un node3 pēc A bloka commit (sync_status=0). |
+| `sql/06_config.sql` | Katram mezglam iegūst konfigurāciju; saglabā `results/config_node1.tsv`, `config_node2.tsv`, `config_node3.tsv`. |
 
-Vēlams izmantot In-Editor Results un sadalīt konsoles blakus (`Split Right`), lai abu sesiju konteksti būtu redzami. Ja režģis rāda tikai vienas konsoles datus, uzņemt divus attēlus, pirms rezultāts tiek aizvietots. Nav jāfotografē katrs DDL, reset, pārējie R0/R3 vai parole; tiem pietiek ar norādīto CSV un protokolu. Nelietot citu darbu attēlus. Pēc visu četru eksperimentu pabeigšanas nosūtīt `images/` un `results/` vienā ZIP bez `.env` un bez datu sējumiem. Ja kļūda traucē turpināt, nosūtīt nepilnu paketi ar kļūdu, nevis pabeigt ar izdomātiem datiem.
+Ja `start group_replication` node1 atgriež kļūdu, obligāti izslēdz bootstrap karodziņu ar `set global group_replication_bootstrap_group = off;` un neturpina, kamēr kļūda nav novērsta. Neveido otru grupu un nedzēš sējumus.
+
+## 3. Savienojumi un dati
+
+IntelliJ IDEA Ultimate: MySQL datu avots, SQL dialekts MySQL, `sslMode=REQUIRED`, `connectTimeout=10000`, `autoReconnect=false`, `socketTimeout=0`. Izmanto atsevišķus datu avotus un konsoles ar **Tx:Manual**.
+
+| Konsole | Host | Ports | Database | User |
+|---|---|---:|---|---|
+| PD3_A1 (A1) | 127.0.0.1 | 33061 | pd3 | pd3_lab |
+| PD3_B1 (B1) | 127.0.0.1 | 33061 | pd3 | pd3_lab |
+| PD3_B2 (B2) | 127.0.0.1 | 33062 | pd3 | pd3_lab |
+
+Parole - `PD3_LAB_PASSWORD`. Trešais mezgls pieejams portā 33063. Pirms E1 izpilda `04_group.sql` A1, saglabā grupas stāvokli (3 ONLINE PRIMARY, atšķirīgi member_id), tad `rollback;`.
+
+Tabulā `pd3.krajumi` ir trīs sākotnējās rindas:
+
+| id (PK) | grupa | daudzums |
+|---:|---:|---:|
+| 1 | 1 | 100 |
+| 2 | 1 | 200 |
+| 3 | 2 | 300 |
+
+B atjaunina id=1 līdz 150 un ievieto (4,1,400). A visos lasījumos lieto vienādu predikātu `grupa = 1` un `order by id`. E4 A papildus atjaunina id=3 līdz 350.
+
+## 4. Eksperimentu izpilde
+
+| Eksperiments | A fails / konsole | B fails / konsole | A izolācijas līmenis | B izolācijas līmenis |
+|---|---|---|---|---|
+| E1 | e1_a.sql / A1 | e1_b.sql / B1 | READ UNCOMMITTED | READ COMMITTED |
+| E2 | e2_a.sql / A1 | e2_b.sql / B1 | READ COMMITTED | READ COMMITTED |
+| E3 | e3_a.sql / A1 | e3_b.sql / B1 | REPEATABLE READ | READ COMMITTED |
+| E4 | e4_a.sql / A1 | e4_b.sql / B2 | READ COMMITTED | READ COMMITTED |
+
+Pirms E2, E3 un E4 izpilda `05_reset.sql` A1 tikai pēc abu iepriekšējo tranzakciju pabeigšanas. Pirms E1 dati jau ievadīti ar `03_schema.sql`. Izpilda tikai numurētos SQL blokus norādītajā secībā (ne visu A vai B failu uzreiz). Saglabā vienu fizisku sesiju katrai konsolei; neizmanto automātisku commit vai reconnect. Pēc iestatījumu blokiem pārbauda autocommit=0, izolācijas līmeni un sesiju identitāti: E1-E3 vienāds server_uuid, atšķirīgi connection_id; E4 atšķirīgi server_uuid.
+
+### E1-E3
+
+| Solis | Konsole | Darbība |
+|---:|---|---|
+| 1 | A1 | Sesijas iestatījumi |
+| 2 | B1 | Sesijas iestatījumi |
+| 3 | A1 | start transaction; R0 |
+| 4 | B1 | start transaction; update un insert bez commit |
+| 5 | A1 | R1 pirms B commit |
+| 6 | B1 | commit |
+| 7 | A1 | R2 pēc B commit, pirms A commit |
+| 8 | A1 | commit |
+| 9 | A1 | Jauna tranzakcija, R3, commit |
+
+### E4
+
+| Solis | Konsole | Darbība |
+|---:|---|---|
+| 1 | A1 | Sesijas iestatījumi |
+| 2 | B2 | Sesijas iestatījumi |
+| 3 | A1 | start transaction; R0 |
+| 4 | B2 | start transaction; update id=1, insert id=4 bez commit |
+| 5 | A1 | update id=3 bez commit |
+| 6 | B2 | select id=3 pirms A commit |
+| 7 | A1 | R1 pirms B commit |
+| 8 | B2 | commit |
+| 9 | A1 | R2 pēc B commit, pirms A commit |
+| 10 | A1 | commit |
+| 11 | A1 | Jauna tranzakcija, R3, commit |
+| 12 | A1 | Jauna tranzakcija, gala dati id=1-4, commit |
+| 13 | B2 | Jauna tranzakcija, gala dati id=1-4, commit |
+
+Sagaida katra commit sekmīgu pabeigšanu. E1-E3 mainās tikai A izolācijas līmenis; B ir RC ar AFTER. E4 abām sesijām RC un AFTER, rakstīšana notiek atšķirīgām primārajām atslēgām. AFTER nosaka replikācijas sinhronizāciju, nevis SQL izolācijas līmeni. Pēc E4 izpilda `04_group.sql` A1 un `rollback;`.
+
+Ja rodas kļūda, pārtrauc eksperimentu un saglabā soli, kļūdas kodu un tekstu. Ja abas sesijas pieejamas un nav aktīvas gaidīšanas komandas, izpilda `rollback;` abās. Ja commit iznākums nav zināms, noskaidro faktisko stāvokli pirms reset. Neatkārto sekmīgi izpildītu inicializāciju. Sesijas nedrīkst atstāt dīkstāvē ilgāk par 600 sekundēm.
+
+## 5. Rezultāti
+
+Saglabā SELECT rezultātus pirms nākamā soļa (CSV ar virsrakstiem un visām rindām):
+- `results/eN_r0.csv`, `eN_r1.csv`, `eN_r2.csv`, `eN_r3.csv` (N=1-4).
+- `results/e4_b_id3.csv`, `e4_final_a.csv`, `e4_final_b.csv`.
+- `results/novērojumi.md` - faktiskais DML ietekmēto rindu skaits un commit iznākumi.
+
+| Attēls mapē `images/` | Saturs |
+|---|---|
+| 01_docker.png | Trīs MySQL konteineri un to porti |
+| 02_group.png | Trīs ONLINE PRIMARY pirms E1 |
+| eN_sessions.png | A/B sesiju UUID, connection_id, izolācijas līmenis, consistency, autocommit |
+| e1_r0.png | Sākotnējais SELECT |
+| eN_r1.png | A lasījums pirms B commit |
+| eN_r2.png | A lasījums pēc B commit, A vēl atvērta |
+| e4_final.png | Abu mezglu gala dati |
+| 03_group_after.png | Grupas stāvoklis pēc E4 |
+| eN_error.png | Tikai faktiska konflikta vai kļūdas gadījumā |
+
+Ja abi rezultāti nav salasāmi vienā attēlā, saglabā atsevišķi A un B attēlus. Paroles neiekļauj. Konfigurācijas TSV un manifesta JSON saglabāti atsevišķi no eksperimentu rezultātiem.
 
 ## 6. Avoti
 
-- Kursa aktuālais 2026. gada uzdevums un lekcijas par tranzakcijām, sesijām, izolāciju, bloķēšanu, ACID, paralēlām instancēm un replikāciju. Kļimecas un Lasmanes 2023. gada piemēri izmantoti tikai metodikas un noformējuma salīdzināšanai.
-- [Docker Official Image: MySQL](https://hub.docker.com/_/mysql/tags?name=8.4), [linux/amd64 manifests](https://hub.docker.com/layers/amd64/mysql/8.4.13.1/images/sha256-d749cff259216c79bc22f77d1f1cbbe8a4673cfa22d9ad810fa4119b03e183e1).
-- [MySQL 8.4: Group Replication Requirements](https://dev.mysql.com/doc/refman/8.4/en/group-replication-requirements.html), [Configuring an Instance](https://dev.mysql.com/doc/refman/8.4/en/group-replication-configuring-instances.html), [User Credentials](https://dev.mysql.com/doc/refman/8.4/en/group-replication-user-credentials.html), [Bootstrap](https://dev.mysql.com/doc/refman/8.4/en/group-replication-bootstrap.html), [Start Group Replication](https://dev.mysql.com/doc/refman/8.4/en/start-group-replication.html).
-- [Group Replication System Variables](https://dev.mysql.com/doc/refman/8.4/en/group-replication-system-variables.html), [Limitations](https://dev.mysql.com/doc/refman/8.4/en/group-replication-limitations.html), [Summary](https://dev.mysql.com/doc/refman/8.4/en/group-replication-summary.html), [Consistency Guarantees](https://dev.mysql.com/doc/refman/8.4/en/group-replication-configuring-consistency-guarantees.html), [GTID Functions](https://dev.mysql.com/doc/refman/8.4/en/gtid-functions.html).
-- [InnoDB Transaction Isolation Levels](https://dev.mysql.com/doc/refman/8.4/en/innodb-transaction-isolation-levels.html), [START TRANSACTION, COMMIT, ROLLBACK](https://dev.mysql.com/doc/refman/8.4/en/commit.html), [SET TRANSACTION](https://dev.mysql.com/doc/refman/8.4/en/set-transaction.html).
-- [IntelliJ IDEA Data Sources and Drivers](https://www.jetbrains.com/help/idea/data-sources-and-drivers-dialog.html), [Configure connection](https://www.jetbrains.com/help/idea/configuring-database-connections.html).
+- [MySQL Docker Official Image](https://hub.docker.com/_/mysql)
+- [MySQL 8.4 - Group Replication](https://dev.mysql.com/doc/refman/8.4/en/group-replication.html)
+- [Group Replication - User Credentials](https://dev.mysql.com/doc/refman/8.4/en/group-replication-user-credentials.html)
+- [Group Replication - Transaction Consistency Guarantees](https://dev.mysql.com/doc/refman/8.4/en/group-replication-configuring-consistency-guarantees.html)
+- [InnoDB - Transaction Isolation Levels](https://dev.mysql.com/doc/refman/8.4/en/innodb-transaction-isolation-levels.html)

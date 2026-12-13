@@ -1,5 +1,5 @@
 -- Vienreiz katrā mezglā pirms grupas izveides (root, lokālā ligzda).
--- Instalēšanas skripts aizstāj paroles vietturi atmiņā.
+-- Pirms izpildes lokāli aizstāt @RECOVERY_PASSWORD@ ar PD3_RECOVERY_PASSWORD.
 set session sql_log_bin = 0;
 create user 'pd3_recovery'@'%'
     identified with caching_sha2_password by '@RECOVERY_PASSWORD@'

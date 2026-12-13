@@ -1,4 +1,4 @@
--- Izpilda install.ps1 katrā mezglā pēc grupas izveides.
+-- Root, katrā mezglā pēc grupas izveides. Saglabā faktisko konfigurāciju.
 show global variables where variable_name in (
     'version', 'version_comment', 'hostname',
     'server_id', 'server_uuid', 'port',

@@ -1,6 +1,6 @@
 # 2. praktiskais darbs. Partīciju jeb nodalījumu izmantošana
 
-Statuss: pamatdarbs pabeigts 13.12.2026.; atskaite `pd2.docx`, pašvērtējums 9/10. Papilduzdevums nav izpildīts.
+Statuss: pamatdarbs pabeigts 13.12.2026.; atskaite `ArtjomsBogatirjovs171RDB112_2pd.docx`, pašvērtējums 9/10. Papilduzdevums nav izpildīts.
 
 ## 1. Darba vide
 
@@ -46,7 +46,7 @@ Turpmākā izpildes secība paredzēta atkārtošanai jaunā, tukšā PD2 datu b
 
 **Svarīgi:** `explain plan` un abi rezultātu vaicājumi jāizpilda vienā un tajā pašā PD2 konsoles sesijā; nepārslēgt savienojumu un neizmantot atsevišķu Explain Plan pogu. Pirms 05. skripta saglabāt 04. skripta abus rezultātus. `b_` apzīmē noklusētā ekstenta variantu pirms papildu indeksiem, `a_` — pēc tiem, `s_` — 64 KB variantu un heap kontroli bez papildu indeksu izmantošanas. Ja skripts izpildīts daļēji, neatkārtot jau sekmīgi izpildītos DDL vai `explain plan` priekšrakstus.
 
-Katrā rezultātu režģī izmantot Export Data (CSV, UTF-8, kolonnu virsraksti, visas rindas, pilns teksta saturs). Vienpadsmit sakārtotie CSV faili ir pietiekami atskaites pabeigšanai, jo tajos ir faktiskie agregāti, COST, plānu operācijas un predikāti. Ekrānattēli nav jāveido katrai komandai. Ja plānu režģa eksports nav pieejams, saglabāt to kā pilnu tabulētu tekstu; ja izvēlas attēlus, `images/` mapē saglabāt tikai analizējamos plānus ar salasāmiem `statement_id`, COST, PSTART/PSTOP un operācijām. Paroles attēlos neiekļaut. Pievienotajā arhīvā ir pabeigtā darba rezultāti.
+Katrā rezultātu režģī izmantot Export Data (CSV, UTF-8, kolonnu virsraksti, visas rindas, pilns teksta saturs). Vienpadsmit sakārtotie CSV faili ir pietiekami atskaites pabeigšanai, jo tajos ir faktiskie agregāti, COST, plānu operācijas un predikāti. Ekrānattēli nav jāveido katrai komandai. Ja plānu režģa eksports nav pieejams, saglabāt to kā pilnu tabulētu tekstu; ja izvēlas attēlus, `images/` mapē saglabāt tikai analizējamos plānus ar salasāmiem `statement_id`, COST, PSTART/PSTOP un operācijām. Paroles attēlos neiekļaut. Mapē `results/` ir pabeigtā darba rezultāti.
 
 ## 3. Eksperimentu loģika
 
@@ -78,7 +78,7 @@ Noklusētā varianta nodalījumu pirmais ekstents ir 8 MB (8192 KB); _small tabu
 
 ## 4. Atskaites un rezultātu faili
 
-`pd2.docx` ietver darba uzdevumu, tabulu un indeksu definīcijas, faktiskos metadatus, visu trīs salīdzinājuma grupu COST un agregātus, 33 pilnus EXPLAIN PLAN plānus ar visām 217 atšķirīgajām operāciju rindām, predikātiem un komentāriem, vaicājumu komandas, datu ievades programmu, secinājumus un pašvērtējumu. Atskaiti var lasīt neatkarīgi no pārējiem failiem.
+`ArtjomsBogatirjovs171RDB112_2pd.docx` ietver darba uzdevumu, tabulu un indeksu definīcijas, faktiskos metadatus, visu trīs salīdzinājuma grupu COST un agregātus, 33 pilnus EXPLAIN PLAN plānus ar visām 217 atšķirīgajām operāciju rindām, predikātiem un komentāriem, vaicājumu komandas, datu ievades programmu, secinājumus un pašvērtējumu. Atskaiti var lasīt neatkarīgi no pārējiem failiem.
 
 `results/` satur vienpadsmit sakārtotus CSV, četrus oriģinālos eksportus un to izcelsmes aprakstu. `images/` satur autora oriģinālos SQL konsoles ekrānattēlus un IntelliJ IDEA tabulu saišu diagrammu; atskaitē izmantoti tikai šo attēlu fragmenti. Paroles nav iekļautas.
 

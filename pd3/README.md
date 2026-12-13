@@ -1,8 +1,8 @@
 # 3. praktiskais darbs - Tranzakcijas
 
-**Statuss:** darba vide sagatavota, E1 un E2 izpildīti. E3-E4 vēl jāizpilda.
+**Statuss:** darba vide sagatavota, E1-E3 izpildīti. E4 vēl jāizpilda.
 
-**Turpinājums:** esošajā vidē neatkārto inicializāciju, E1 un E2. Izpilda `05_reset.sql` A1 un sāk E3 ar `e3_a.sql`/`e3_b.sql` atbilstoši 4. sadaļai. Pirms 1. un 2. soļa abās konkrētajās konsolēs ieslēdz Tx:Manual; pēc iestatījumu bloka abām sesijām jāuzrāda autocommit=0. Ja autocommit=1, ieslēdz Manual un atkārto tikai sesijas iestatījumu bloku pirms start transaction.
+**Turpinājums:** esošajā vidē neatkārto inicializāciju un E1-E3. Izpilda `05_reset.sql` A1 un sāk E4 ar `e4_a.sql`/A1 un `e4_b.sql`/B2 atbilstoši 4. sadaļai. Pirms 1. un 2. soļa ieslēdz Tx:Manual; abām sesijām jāuzrāda READ-COMMITTED, AFTER, autocommit=0 un atšķirīgi server_uuid. Ja autocommit=1, ieslēdz Manual un atkārto tikai sesijas iestatījumu bloku pirms start transaction.
 
 MySQL Community Server 8.4.13 (attēls `mysql:8.4.13.1`), InnoDB, Group Replication multi-primary, XCom. Trīs aktīvi SQL serveri ar atsevišķiem datu sējumiem vienā datorā.
 
@@ -119,7 +119,7 @@ Ja rodas kļūda, pārtrauc eksperimentu un saglabā soli, kļūdas kodu un teks
 
 ## 5. Rezultāti
 
-E1 un E2 faktiskie dati ir saglabāti `results/`, visi 27 iesniegtie attēli - `images/`. CSV izveidoti no ekrānattēliem, skatīt `results/CSV_AVOTI.md`. Word atskaitē dokumentēti E1 un E2; pārējās sadaļas papildina pēc E3-E4.
+E1-E3 faktiskie dati ir saglabāti `results/`, visi 42 iesniegtie attēli - `images/`. CSV izveidoti no ekrānattēliem, skatīt `results/CSV_AVOTI.md`. Word atskaitē dokumentēti E1-E3; pārējās sadaļas papildina pēc E4.
 
 
 Saglabā SELECT rezultātus pirms nākamā soļa (CSV ar virsrakstiem un visām rindām):

@@ -77,7 +77,7 @@ Papildu indeksi pasūtījumu tabulām: vienas un tās pašas indeksētās kolonn
 
 `pd2.docx` ir pabeigtā atskaite ar faktiskajiem metadatiem, 11 vaicājumu variantu salīdzinājumu pirms un pēc papildu indeksiem, 22 plāniem, secinājumiem un pašvērtējumu. Datu bāzes izveides skriptā `03_particijas.sql` reference DDL ietverts `execute immediate` blokā, kā tas sekmīgi izpildīts IntelliJ konsolē.
 
-`results/` satur divus nemainītus autora plānu CSV eksportus ar sākotnējiem failu nosaukumiem, astoņus sakārtotus rezultātu CSV un to izcelsmes aprakstu `README.md`. Daļa rezultātu pārrakstīta no ekrānattēliem un pabeigtās atskaites. Vienādi atkārtotu plānu ieraksti izslēgti sakārtotajos CSV failos, saglabājot visas atšķirīgās plāna darbības. Vērtības nav pārmērītas. Pilnie OMF failu nosaukumi nav iekļauti pārrakstītajā tabulā. `images/` saglabāta kā mape lietotāja oriģinālajiem ekrānattēliem; atsevišķi attēli nav nepieciešami, lai analizētu saglabātos plānus.
+`results/` satur divus nemainītus autora plānu CSV eksportus ar sākotnējiem failu nosaukumiem, astoņus sakārtotus rezultātu CSV un to izcelsmes aprakstu `README.md`. Daļa rezultātu pārrakstīta no ekrānattēliem un pabeigtās atskaites. Vienādi atkārtotu plānu ieraksti izslēgti sakārtotajos CSV failos, saglabājot visas atšķirīgās plāna darbības. Vērtības nav pārmērītas. Pilnie OMF failu nosaukumi nav iekļauti pārrakstītajā tabulā. `images/` satur 27 autora iesniegtos oriģinālos ekrānattēlus, sakārtotus pēc skriptu izpildes posmiem (01–06). Attēli pārdēvēti, bet to saturs nav mainīts. Nav iekļauti attēli ar paroli, lieki dublējoši kadri un neveiksmīgie IDE parsēšanas mēģinājumi. Pilnie plāni pieejami CSV failos.
 
 ## 5. Avoti
 

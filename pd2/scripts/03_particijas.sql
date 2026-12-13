@@ -50,17 +50,23 @@ partition by range (reg_datums)
     partition q4 values less than (maxvalue) tablespace pd2_ts1
 );
 
-create table pasutijumi_ref (
-    id number(9) not null,
-    klienta_id number(6) not null,
-    pasut_datums date not null,
-    summa number(10,2) not null,
-    constraint pk_pasutijumi_ref primary key (id)
-        using index tablespace pd2_ts3,
-    constraint fk_pasutijumi_ref foreign key (klienta_id)
-        references klienti_range (id)
-)
-partition by reference (fk_pasutijumi_ref);
+-- Atsauces nodalījumu izveide, apejot IDE SQL parsētāja kļūdu.
+begin
+    execute immediate '
+        create table pasutijumi_ref (
+            id number(9) not null,
+            klienta_id number(6) not null,
+            pasut_datums date not null,
+            summa number(10,2) not null,
+            constraint pk_pasutijumi_ref primary key (id)
+                using index tablespace pd2_ts3,
+            constraint fk_pasutijumi_ref foreign key (klienta_id)
+                references klienti_range (id)
+        )
+        partition by reference (fk_pasutijumi_ref)
+    ';
+end;
+/
 
 -- Visās kopijās ievieto tieši sākotnējās vērtības.
 insert into klienti_range (id, reg_datums, atlaide)

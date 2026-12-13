@@ -1,6 +1,6 @@
 # 2. praktiskais darbs. Partīciju jeb nodalījumu izmantošana
 
-Statuss: sagatavoti izpildes skripti un atskaites melnraksts; eksperimentu rezultāti vēl nav iegūti.
+Statuss: pamatdarbs pabeigts 13.12.2026.; atskaite `pd2.docx`, pašvērtējums 9/10. Papilduzdevums nav izpildīts.
 
 ## 1. Darba vide
 
@@ -32,7 +32,7 @@ Abās konsolēs izmanto Oracle dialektu un `Tx:Manual`. Skriptos ir paredzēti n
 
 ## 2. Izpildes secība un saglabājamie rezultāti
 
-Katru skriptu izpilda vienreiz un norādītajā secībā. Kļūdas gadījumā apstājas un saglabā kļūdas tekstu; nepalaiž nākamo skriptu. Izmanto atbilstošo vaicājumu konsoli (nevis jaunu sesiju katram priekšrakstam). Failu saturu var pārkopēt uz konsoli, iezīmēt sagatavošanas komandas un izpildīt ar Execute (Ctrl+Enter, izpildīt visus iezīmētos priekšrakstus). PL/SQL bloku izpilda kā vienu priekšrakstu; `/` ir skripta atdalītājs, nevis patstāvīga SQL komanda. Pēc sagatavošanas katru rezultātu `select` izpilda atsevišķi tajā pašā konsolē.
+Turpmākā izpildes secība paredzēta atkārtošanai jaunā, tukšā PD2 datu bāzē. Pabeigtajā vidē skripti nav jāpalaiž atkārtoti. Katru skriptu izpilda vienreiz un norādītajā secībā. Kļūdas gadījumā apstājas un saglabā kļūdas tekstu; nepalaiž nākamo skriptu. Izmanto atbilstošo vaicājumu konsoli (nevis jaunu sesiju katram priekšrakstam). Failu saturu var pārkopēt uz konsoli, iezīmēt sagatavošanas komandas un izpildīt ar Execute (Ctrl+Enter, izpildīt visus iezīmētos priekšrakstus). PL/SQL bloku izpilda kā vienu priekšrakstu; `/` ir skripta atdalītājs, nevis patstāvīga SQL komanda. Pēc sagatavošanas katru rezultātu `select` izpilda atsevišķi tajā pašā konsolē.
 
 | Secība / fails | Savienojums | Darbība un saglabājamais rezultāts (`results/`) |
 |---|---|---|
@@ -45,7 +45,7 @@ Katru skriptu izpilda vienreiz un norādītajā secībā. Kļūdas gadījumā ap
 
 **Svarīgi:** `explain plan` un abi rezultātu vaicājumi jāizpilda vienā un tajā pašā PD2 konsoles sesijā; nepārslēgt savienojumu un neizmantot atsevišķu Explain Plan pogu. Pirms 05. skripta saglabāt 04. skripta abus rezultātus. `b_` apzīmē posmu pirms papildu indeksiem, `a_` — pēc tiem. Ja skripts izpildīts daļēji, neatkārtot jau sekmīgi izpildītos DDL vai `explain plan` priekšrakstus.
 
-Katrā rezultātu režģī izmantot Export Data (CSV, UTF-8, kolonnu virsraksti, visas rindas, pilns teksta saturs). Astoņi CSV faili ir pietiekami atskaites pabeigšanai, jo tajos ir faktiskie agregāti, COST, plānu operācijas un predikāti. Ekrānattēli nav jāveido katrai komandai. Ja plānu režģa eksports nav pieejams, saglabāt to kā pilnu tabulētu tekstu; ja izvēlas attēlus, `images/` mapē saglabāt tikai analizējamos plānus ar salasāmiem `statement_id`, COST, PSTART/PSTOP un operācijām. Paroles attēlos neiekļaut. Nekādas izpildes rezultātu vērtības nav iepriekš aizpildītas.
+Katrā rezultātu režģī izmantot Export Data (CSV, UTF-8, kolonnu virsraksti, visas rindas, pilns teksta saturs). Astoņi CSV faili ir pietiekami atskaites pabeigšanai, jo tajos ir faktiskie agregāti, COST, plānu operācijas un predikāti. Ekrānattēli nav jāveido katrai komandai. Ja plānu režģa eksports nav pieejams, saglabāt to kā pilnu tabulētu tekstu; ja izvēlas attēlus, `images/` mapē saglabāt tikai analizējamos plānus ar salasāmiem `statement_id`, COST, PSTART/PSTOP un operācijām. Paroles attēlos neiekļaut. Pievienotajā arhīvā ir pabeigtā darba rezultāti.
 
 ## 3. Eksperimentu loģika
 
@@ -71,11 +71,13 @@ Pirms papildu indeksiem gaidāma mazāka lasāmo nodalījumu kopa Q1 range, Q2 h
 
 Papildu indeksi pasūtījumu tabulām: vienas un tās pašas indeksētās kolonnas `(klienta_id, summa)` parastajā tabulā (parasts B-koka indekss), sadalītajās tabulās (lokālie indeksi); `(pasut_datums, klienta_id, summa)` visās četrās tabulās (globālie range indeksi ar 4 neatkarīgiem datuma nodalījumiem). Klientu tabulām — `(reg_datums, id, atlaide)` (parasts/lokāls). Šīs kolonnas ļauj izgūt arī agregātam vajadzīgos datus no indeksa, ja optimizators to izvēlas. Lokāls indekss uz nesadalītas tabulas nav iespējams; uz tās tiek izveidots parasts un globāli sadalīts indekss. PK indeksi saglabājas globāli nesadalīti sadalītajās tabulās.
 
-`COST` ir optimizatora izmaksu novērtējums no katra atsevišķā `explain plan` saknes (`id = 0`), nevis izpildes ilgums. Faktiskos rezultātus apkopo ar `union all` vienā eksportējamā režģī; plāni attiecas uz atsevišķajiem vaicājumiem, nevis uz šo apvienoto rezultātu režģi. `row_count` un `total` vienam Q ir jāsakrīt visiem tā variantiem un abiem posmiem. Q1–Q2 `total` ir pasūtījumu summa; Q3–Q4 — summa pēc klienta atlaides. Bez mākslīgas piekļuves ceļu piespiešanas, bez datu atkārtotas ģenerēšanas un bez laika mērījumiem. Plānos analizē `operation`, `options`, `object_name`, `pstart/pstop` un predikātus; konkrēto operāciju un COST interpretāciju aizpilda pēc izpildes.
+`COST` ir optimizatora izmaksu novērtējums no katra atsevišķā `explain plan` saknes (`id = 0`), nevis izpildes ilgums. Faktiskos rezultātus apkopo ar `union all` vienā eksportējamā režģī; plāni attiecas uz atsevišķajiem vaicājumiem, nevis uz šo apvienoto rezultātu režģi. `row_count` un `total` vienam Q ir jāsakrīt visiem tā variantiem un abiem posmiem. Q1–Q2 `total` ir pasūtījumu summa; Q3–Q4 — summa pēc klienta atlaides. Bez mākslīgas piekļuves ceļu piespiešanas, bez datu atkārtotas ģenerēšanas un bez laika mērījumiem. Plānos analizē `operation`, `options`, `object_name`, `pstart/pstop` un predikātus; konkrēto operāciju un COST interpretācija ir atskaitē.
 
-## 4. Atskaites pabeigšana
+## 4. Atskaites un rezultātu faili
 
-`pd2_melnraksts.docx` ir sagatavots pēc kursa uzdevuma un `pd_template_v02.docx`. Atzīmes `[JĀPAPILDINA: ...]` norāda neiegūtos rezultātus. Iesniegt vienā paketē astoņus rezultātu failus (un attēlus, ja tādi izveidoti). Pēc faktisko rezultātu saņemšanas aizpilda tabulas, plānu komentārus, secinājumus un pašvērtējumu. Papilddarbs nav iekļauts; pasniedzēja atsevišķs uzdevums nav dots.
+`pd2.docx` ir pabeigtā atskaite ar faktiskajiem metadatiem, 11 vaicājumu variantu salīdzinājumu pirms un pēc papildu indeksiem, 22 plāniem, secinājumiem un pašvērtējumu. Datu bāzes izveides skriptā `03_particijas.sql` reference DDL ietverts `execute immediate` blokā, kā tas sekmīgi izpildīts IntelliJ konsolē.
+
+`results/` satur divus nemainītus autora plānu CSV eksportus ar sākotnējiem failu nosaukumiem, astoņus sakārtotus rezultātu CSV un to izcelsmes aprakstu `README.md`. Daļa rezultātu pārrakstīta no ekrānattēliem un pabeigtās atskaites. Vienādi atkārtotu plānu ieraksti izslēgti sakārtotajos CSV failos, saglabājot visas atšķirīgās plāna darbības. Vērtības nav pārmērītas. Pilnie OMF failu nosaukumi nav iekļauti pārrakstītajā tabulā. `images/` saglabāta kā mape lietotāja oriģinālajiem ekrānattēliem; atsevišķi attēli nav nepieciešami, lai analizētu saglabātos plānus.
 
 ## 5. Avoti
 

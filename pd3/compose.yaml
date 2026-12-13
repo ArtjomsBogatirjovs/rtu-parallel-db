@@ -40,26 +40,26 @@ services:
       - --replica-preserve-commit-order=ON
       - --skip-replica-start=ON
       - --performance-schema=ON
-      - --group-replication-group-name=be037101-70f0-4b13-8c31-5d4cb97ab311
-      - --group-replication-start-on-boot=OFF
-      - --group-replication-bootstrap-group=OFF
-      - --group-replication-single-primary-mode=OFF
-      - --group-replication-enforce-update-everywhere-checks=ON
-      - --group-replication-communication-stack=XCOM
-      - --group-replication-ip-allowlist=AUTOMATIC
-      - --group-replication-ssl-mode=REQUIRED
-      - --group-replication-recovery-use-ssl=ON
-      - --group-replication-consistency=EVENTUAL
-      - --group-replication-message-cache-size=134217728
-      - --group-replication-recovery-retry-count=3
-      - --group-replication-recovery-reconnect-interval=5
+      - --loose-group-replication-group-name=be037101-70f0-4b13-8c31-5d4cb97ab311
+      - --loose-group-replication-start-on-boot=OFF
+      - --loose-group-replication-bootstrap-group=OFF
+      - --loose-group-replication-single-primary-mode=OFF
+      - --loose-group-replication-enforce-update-everywhere-checks=ON
+      - --loose-group-replication-communication-stack=XCOM
+      - --loose-group-replication-ip-allowlist=AUTOMATIC
+      - --loose-group-replication-ssl-mode=REQUIRED
+      - --loose-group-replication-recovery-use-ssl=ON
+      - --loose-group-replication-consistency=EVENTUAL
+      - --loose-group-replication-message-cache-size=134217728
+      - --loose-group-replication-recovery-retry-count=3
+      - --loose-group-replication-recovery-reconnect-interval=5
       - --innodb-buffer-pool-size=256M
       - --max-connections=50
       - --server-id=3101
       - --report-host=mysql-pd3-1.pd3.internal
       - --report-port=3306
-      - --group-replication-local-address=mysql-pd3-1.pd3.internal:33061
-      - --group-replication-group-seeds=mysql-pd3-1.pd3.internal:33061,mysql-pd3-2.pd3.internal:33061,mysql-pd3-3.pd3.internal:33061
+      - --loose-group-replication-local-address=mysql-pd3-1.pd3.internal:33061
+      - --loose-group-replication-group-seeds=mysql-pd3-1.pd3.internal:33061,mysql-pd3-2.pd3.internal:33061,mysql-pd3-3.pd3.internal:33061
   node2:
     <<: *mysql
     container_name: mysql-pd3-2
@@ -83,26 +83,26 @@ services:
       - --replica-preserve-commit-order=ON
       - --skip-replica-start=ON
       - --performance-schema=ON
-      - --group-replication-group-name=be037101-70f0-4b13-8c31-5d4cb97ab311
-      - --group-replication-start-on-boot=OFF
-      - --group-replication-bootstrap-group=OFF
-      - --group-replication-single-primary-mode=OFF
-      - --group-replication-enforce-update-everywhere-checks=ON
-      - --group-replication-communication-stack=XCOM
-      - --group-replication-ip-allowlist=AUTOMATIC
-      - --group-replication-ssl-mode=REQUIRED
-      - --group-replication-recovery-use-ssl=ON
-      - --group-replication-consistency=EVENTUAL
-      - --group-replication-message-cache-size=134217728
-      - --group-replication-recovery-retry-count=3
-      - --group-replication-recovery-reconnect-interval=5
+      - --loose-group-replication-group-name=be037101-70f0-4b13-8c31-5d4cb97ab311
+      - --loose-group-replication-start-on-boot=OFF
+      - --loose-group-replication-bootstrap-group=OFF
+      - --loose-group-replication-single-primary-mode=OFF
+      - --loose-group-replication-enforce-update-everywhere-checks=ON
+      - --loose-group-replication-communication-stack=XCOM
+      - --loose-group-replication-ip-allowlist=AUTOMATIC
+      - --loose-group-replication-ssl-mode=REQUIRED
+      - --loose-group-replication-recovery-use-ssl=ON
+      - --loose-group-replication-consistency=EVENTUAL
+      - --loose-group-replication-message-cache-size=134217728
+      - --loose-group-replication-recovery-retry-count=3
+      - --loose-group-replication-recovery-reconnect-interval=5
       - --innodb-buffer-pool-size=256M
       - --max-connections=50
       - --server-id=3102
       - --report-host=mysql-pd3-2.pd3.internal
       - --report-port=3306
-      - --group-replication-local-address=mysql-pd3-2.pd3.internal:33061
-      - --group-replication-group-seeds=mysql-pd3-1.pd3.internal:33061,mysql-pd3-2.pd3.internal:33061,mysql-pd3-3.pd3.internal:33061
+      - --loose-group-replication-local-address=mysql-pd3-2.pd3.internal:33061
+      - --loose-group-replication-group-seeds=mysql-pd3-1.pd3.internal:33061,mysql-pd3-2.pd3.internal:33061,mysql-pd3-3.pd3.internal:33061
   node3:
     <<: *mysql
     container_name: mysql-pd3-3
@@ -126,26 +126,26 @@ services:
       - --replica-preserve-commit-order=ON
       - --skip-replica-start=ON
       - --performance-schema=ON
-      - --group-replication-group-name=be037101-70f0-4b13-8c31-5d4cb97ab311
-      - --group-replication-start-on-boot=OFF
-      - --group-replication-bootstrap-group=OFF
-      - --group-replication-single-primary-mode=OFF
-      - --group-replication-enforce-update-everywhere-checks=ON
-      - --group-replication-communication-stack=XCOM
-      - --group-replication-ip-allowlist=AUTOMATIC
-      - --group-replication-ssl-mode=REQUIRED
-      - --group-replication-recovery-use-ssl=ON
-      - --group-replication-consistency=EVENTUAL
-      - --group-replication-message-cache-size=134217728
-      - --group-replication-recovery-retry-count=3
-      - --group-replication-recovery-reconnect-interval=5
+      - --loose-group-replication-group-name=be037101-70f0-4b13-8c31-5d4cb97ab311
+      - --loose-group-replication-start-on-boot=OFF
+      - --loose-group-replication-bootstrap-group=OFF
+      - --loose-group-replication-single-primary-mode=OFF
+      - --loose-group-replication-enforce-update-everywhere-checks=ON
+      - --loose-group-replication-communication-stack=XCOM
+      - --loose-group-replication-ip-allowlist=AUTOMATIC
+      - --loose-group-replication-ssl-mode=REQUIRED
+      - --loose-group-replication-recovery-use-ssl=ON
+      - --loose-group-replication-consistency=EVENTUAL
+      - --loose-group-replication-message-cache-size=134217728
+      - --loose-group-replication-recovery-retry-count=3
+      - --loose-group-replication-recovery-reconnect-interval=5
       - --innodb-buffer-pool-size=256M
       - --max-connections=50
       - --server-id=3103
       - --report-host=mysql-pd3-3.pd3.internal
       - --report-port=3306
-      - --group-replication-local-address=mysql-pd3-3.pd3.internal:33061
-      - --group-replication-group-seeds=mysql-pd3-1.pd3.internal:33061,mysql-pd3-2.pd3.internal:33061,mysql-pd3-3.pd3.internal:33061
+      - --loose-group-replication-local-address=mysql-pd3-3.pd3.internal:33061
+      - --loose-group-replication-group-seeds=mysql-pd3-1.pd3.internal:33061,mysql-pd3-2.pd3.internal:33061,mysql-pd3-3.pd3.internal:33061
 volumes:
   node1_data:
     name: pd3-mysql-1-data

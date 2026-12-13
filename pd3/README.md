@@ -28,26 +28,7 @@ Copy-Item .env.example .env
 notepad .env
 ```
 
-Aizpilda visas trīs vērtības ar **atšķirīgām nejaušām 20-64 simbolu parolēm**, izmantojot burtus, ciparus un `_` (bez pēdiņām, atstarpēm). Piemēram, katrai parolei var lokāli ģenerēt jaunu vērtību ar `[guid]::NewGuid().ToString('N')`. Paroles neiekļauj rezultātos, ekrānattēlos vai Git. Pēc saglabāšanas:
-
-```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\install.ps1
-```
-
-Skripts pārbauda jauno nosaukumu un portu pieejamību un precīzo `mysql:8.4.13.1` manifesta digest. Tas neizdzēš esošus objektus. Compose fiksē linux/amd64 manifestu `sha256:d749cff259216c79bc22f77d1f1cbbe8a4673cfa22d9ad810fa4119b03e183e1`. Oficiālā taga indekss un arhitektūras manifests nav viens un tas pats digest. Ja tags mainījies, skripts apstājas pirms instalēšanas; nemaina versiju automātiski.
-
-Skripts secīgi izpilda:
-1. `docker compose pull` un `up -d --wait --wait-timeout 240` (gatavs SQL ports, pēc tam root autentifikācija).
-2. `01_recovery.sql` uz katra mezgla ar lokālo root caur Unix ligzdu. `sql_log_bin=0` tikai lokālā recovery konta izveidei; pēc tam atkal 1. XCom neprasa GROUP_REPLICATION_STREAM; clone spraudnis netiek izmantots, tāpēc BACKUP_ADMIN nav vajadzīgs.
-3. Node1: īslaicīgi `set global group_replication_bootstrap_group = on`, `02_start_group.sql`, `finally` blokā `set global ... = off`. Gaida 1 ONLINE PRIMARY.
-4. Node2, tad node3: `02_start_group.sql` ar bootstrap OFF. Pārbauda grupas dalībnieku skaitu un stāvokli, pirms pievieno nākamo. Gaidīšanas cikls (līdz 180 s) izmanto faktiskus stāvokļus, nevis patvaļīgu pauzi kā sinhronizācijas pierādījumu.
-5. Tikai node1: `03_schema.sql`, replicēta DDL un sākuma datu ievade, `AFTER` pirms rakstīšanas, GTID gaidīšana node2/node3 (līdz 60 s; 0 nozīmē sekmes). Katram mezglam saglabā `results/config_nodeN.tsv`, manifesta JSON un parāda `docker compose ps`.
-
-Root pieejams tikai konteinerā. MYSQL_INITDB_SKIP_TZINFO=1 izlaiž katra mezgla neatkarīgu laika joslu tabulu aizpildīšanu; eksperimentā tās nav vajadzīgas. `pd3_recovery` ir atsevišķs tehniskais konts ar `replication slave`, `connection_admin`; `pd3_lab` ir darba konts ar DML un vajadzīgo grupas metadatu lasīšanas tiesībām. Lieto `caching_sha2_password`, TLS šifrēšanu (pašparakstīti sertifikāti, bez CA/hosta identitātes verifikācijas; uzticama lokālā laboratorija, nevis produkcijas konfigurācija). XCom lieto iekšēju portu 33061, private bridge tīkla automātisko atļauto adrešu sarakstu; iekšējais ports netiek publicēts. Recovery akreditācijas dati tiek nodoti ar `start group_replication ...`, glabājas atmiņā, nevis persistētā kanāla parolē. `.env` root parole atrodas konteinera vides mainīgajā; nedalīties ar `docker inspect` pilnu izvadi.
-
-Group Replication palaišanas parametriem Compose failā izmanto `--loose-group-replication-...`: sākotnējā datu direktorija inicializācijas laikā MySQL neielādē spraudni, tādēļ šos parametrus var ignorēt ar brīdinājumu. Normālā servera palaišanā ielādē `group_replication.so` un piemēro atpazītos parametrus. Tas nemaina `group_replication_enforce_update_everywhere_checks=ON` vai bootstrap kārtību. [MySQL 8.4: Program Option Modifiers](https://dev.mysql.com/doc/refman/8.4/en/option-modifiers.html).
-
-Ja instalēšana apstājas, **nepalaist skriptu atkārtoti**, nesākt otru grupu, nedzēst sējumus. Saglabāt konkrēto kļūdu un attiecīgā mezgla žurnāla fragmentu (`docker compose logs --tail 100 nodeN`), aizklājot paroles, un nosūtīt pārbaudei. Ja neizdevās bootstrap OFF komanda, neturpināt, līdz pārbaudīts tās stāvoklis. Atsevišķa mezgla zuduma gadījumā, kamēr grupa darbojas, pievienošana ir `start group_replication` ar recovery datiem un OFF; pēc visas grupas apstāšanās jānosaka pilnīgākā GTID/sertificēto tranzakciju kopa saskaņā ar [Restarting a Group](https://dev.mysql.com/doc/refman/8.4/en/group-replication-restarting-group.html). Sākotnējais bootstrap nav restartēšanas procedūra. Eksperimentu laikā konteinerus un Docker neapturēt.
+Aizpilda visas trīs vērtības ar **atšķirīgām nejaušām 20-64 simbolu parolēm**, izmantojot burtus, ciparus un `_` (bez pēdiņām, atstarpēm). Piemēram, katrai parolei var lokāli ģenerēt jaunu vērtību ar `[guid]::NewGuid().ToString('N')`.
 
 ## 3. IntelliJ IDEA Ultimate - savienojumi
 

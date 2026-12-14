@@ -1,0 +1,4 @@
+﻿host,port,node_type,cloud,region,zone,uuid
+yb-pd4-1,5433,primary,local,riga,pc1,cb242972af054b9a8b8818f07cb2593b
+yb-pd4-2,5433,primary,local,riga,pc1,ea81d23c1ace4d8c84ef88330ac7fe85
+yb-pd4-3,5433,primary,local,riga,pc1,d6f39660c9b440b2a18a1ebe46d2542f

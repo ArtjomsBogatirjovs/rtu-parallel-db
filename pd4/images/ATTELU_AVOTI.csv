@@ -1,0 +1,47 @@
+attels,avots,apstrade,avota_sha256
+00_resursi_atmina.png,originali/00_sagatavosana_3.webp,"Taisnstūra izgriezums (x1,y1,x2,y2): 12,347,605,401",f9c7c59cccb4505e432949df4f68022f61cce2f205ba49012afa4c77a36fd089
+00_resursi_disks.png,originali/00_sagatavosana_3.webp,"Taisnstūra izgriezums (x1,y1,x2,y2): 11,460,581,494",f9c7c59cccb4505e432949df4f68022f61cce2f205ba49012afa4c77a36fd089
+01_sejumu_tiesibas.png,originali/01_sejumu_tiesibas.webp,"Taisnstūra izgriezums (x1,y1,x2,y2): 18,113,1286,541",0746c81412c353b97f046fd3ef10391cb26682843b0fb06f7d3896bff1e73809
+02_klastera_palaisana.png,Autora klastera palaišanas ekrānattēls; pilns avota fails nav komplektā,"Taisnstūra izgriezums (x1,y1,x2,y2): 7,26,965,220",
+03_yb1_statusa_fragments.png,originali/03_yb1_statuss.webp,"Taisnstūra izgriezums (x1,y1,x2,y2): 899,110,1269,140",aa28987dc3c8470e7d696deeaa12d705b6e8f4062f89f501f97a9a4775c3754f
+04_yb1_sekmigs_zurnals.png,originali/04_yb1_zurnals.webp,"Taisnstūra izgriezums (x1,y1,x2,y2): 10,94,474,147",bcae04081bb34c22fd9e5d53b4b2c3da2563407887ece3beeb3873a735bff1d0
+05_klastera_parskats.png,originali/06_ui_parskats_bez_loga.webp,"Taisnstūra izgriezums (x1,y1,x2,y2): 238,62,1654,688",79f2fa1d1cab62bed0d769e389d7abc88a7a0da8b4157e301fc5c9ac26e25d94
+06_admin_savienojums.png,originali/08_admin_savienojums.webp,"Taisnstūra izgriezums (x1,y1,x2,y2): 245,43,971,717",e980720b9ddc3c533741854a7178fb3d899a3d4dab4252139d363ea248367858
+07_lomas_izveides_fragments.png,Autora lomas izveides ekrānattēls; pilns avots ar paroli nav iekļauts,"Taisnstūra izgriezums (x1,y1,x2,y2): 21,137,626,174",
+08_datubazes_izveides_zurnals.png,Autora datubāzes izveides ekrānattēls; pilns avots ar paroli nav iekļauts,"Taisnstūra izgriezums (x1,y1,x2,y2): 22,534,1078,659",
+09_admin_db_savienojums.png,originali/12_admin_db_savienojums.webp,"Taisnstūra izgriezums (x1,y1,x2,y2): 248,42,983,723",9433ee1fa10e79a69d78bd2811e1d46d024122280d5b3bf6241ad14cdedc8340
+10_darba_savienojums.png,originali/14_darba_savienojums.webp,"Taisnstūra izgriezums (x1,y1,x2,y2): 248,42,977,723",94471db04a2b67e7b61a0231fdf261fd099acf1c2ec96a97160561ee99af002a
+11_tris_savienojumi.png,originali/16_tris_savienojumi.webp,Pilns attēls,e5c7c0a6bfa475e55a4ec936698fa94701551bc0526bb8c0a9696e1ed6bd801c
+12_shemas_izveide.png,originali/17_shemas_izveide.webp,"Taisnstūra izgriezums (x1,y1,x2,y2): 12,5,740,397",61991929e293744edb91aefd290cb8df8dd2dd3e53f7265a96229e652bf7318e
+13_klienti_izveide.png,originali/18_klienti_izveide.webp,"Taisnstūra izgriezums (x1,y1,x2,y2): 17,3,683,407",aa4f2f575e3774d955fc56a2b14799eb03f5d12bc02957168d10211f33f5968d
+14_pasutijumi_izveide.png,originali/19_pasutijumi_izveide.webp,"Taisnstūra izgriezums (x1,y1,x2,y2): 17,10,772,360",b03c5e0cd650fc3a60565a9796cee36b4645e9174c882f314df13e2fedbf1852
+15_klienti_tablets.png,originali/Screenshot 2026-12-14 021304.webp,formāta pārveide uz PNG; saturs nav mainīts,ddb35d48e1db5e69907dae193cb94bf94f770da6a0c039b692b5118c1c2fd021
+16_datu_ievade.png,originali/Screenshot 2026-12-14 021428.webp,formāta pārveide uz PNG; saturs nav mainīts,e5cf7f8d644b61bc855fc91d754821db4cb6d63683b739594f50e1754490ba70
+16_datu_ievade_zurnals.png,16_datu_ievade.png,"žurnāla apgriezums (15,594)-(1115,1080); vērtības nemainītas",5ccc165ed431bde690e3ccf4c9d5a69fa01f22d846ed560206998894d974c3d7
+17_klienti_dati.png,originali/Screenshot 2026-12-14 021445.webp,formāta pārveide uz PNG; saturs nav mainīts,c5a26b32ae7e65aa2b32c6738e429b83a0f8b1cdf9cc5cdb5363526b839a1773
+18_pasutijumi_dati.png,originali/Screenshot 2026-12-14 021456.webp,formāta pārveide uz PNG; saturs nav mainīts,598230f0182777323e57f237411b3414a6c462e5d9589e08d891e8906892b68a
+19_erd.png,originali/Screenshot 2026-12-14 021716.webp,formāta pārveide uz PNG; saturs nav mainīts,b8cd0ee0bcfa8975129dcfd366ba6be8a015ae487eeeba2dfe49fa7b6369baae
+20_q1.png,originali/Screenshot 2026-12-14 021801.webp,formāta pārveide uz PNG; saturs nav mainīts,fd75b7fb71062c12494c288b37cd993c30a04f43fa036b2fbabad98e1aa3e65c
+21_q2.png,originali/Screenshot 2026-12-14 021824.webp,formāta pārveide uz PNG; saturs nav mainīts,516821b50f76ed4fd855dec20f8c1718a91b3acecef63203b9f08e2b76bb7133
+22_q3.png,originali/Screenshot 2026-12-14 021837.webp,formāta pārveide uz PNG; saturs nav mainīts,1b94c884c8a55c5c53991dc45fc95eca32be02e4f023a993fe7363dc4376874e
+23_sesija.png,originali/Screenshot 2026-12-14 022019.webp,formāta pārveide uz PNG; saturs nav mainīts,2e34ccb6715e91da7100032cd50f7b7651a314839a4d4155a0700db222d619fb
+24_mezgli.png,originali/Screenshot 2026-12-14 022029.webp,formāta pārveide uz PNG; saturs nav mainīts,7adad8751af8bd9d511d0fbca85c7bdf2bd8169bbfa2ef3bfcb303bdd36c5473
+25_tabulu_colocation.png,originali/Screenshot 2026-12-14 022045.webp,formāta pārveide uz PNG; saturs nav mainīts,4c27632d1976c05aa7f87d0b9c173cc7af7b20931cd7acf53a6b689ce1430324
+26_klastera_metricas.png,originali/Screenshot 2026-12-14 021317.webp,formāta pārveide uz PNG; saturs nav mainīts,38f2ba13aa323e634f2ba85c4f69577e756656b674f4e6eda627b15e185886e7
+27_pasutijumi_tablets.png,originali/27_pasutijumi_tablets.webp,Tikai taisnstūra izgriezums; saturs nav mainīts,7465218bfbb8caa707378c57107006073a549584136ca5b540863e88da26fe1a
+28_klastera_gala_parskats.png,originali/28_klastera_gala_parskats.webp,Tikai taisnstūra izgriezums; saturs nav mainīts,6e368c0126fd5ea5a97675f646e96bf796f47e793c1a0434835585f3ac86f59b
+29_authentication.png,originali/29_authentication.webp,Tikai taisnstūra izgriezums; saturs nav mainīts,91907b8e9661cbcf99f136839dd3f2d93c0d1ce8d3d5578aadd27004f7a17829
+30_erd_lasams.png,originali/30_erd_lasams.webp,Nemainīts ekrānattēls,30623ade0a0ed33e9216f868cc80423f1b47fce72106c83782a0b71f2e7a674a
+32_tabletu_izvades_komandas.png,originali/32_tabletu_izvades_komandas.webp,Nemainīts ekrānattēls,f2abbb772fbe0859c23ce89938ab027bac46ac18d039da5889d260fce83a5c65
+33_master_parskats.png,originali/33_master_parskats.webp,Tikai taisnstūra izgriezums; saturs nav mainīts,1d62049b3df4e97e7f16c93a17c5df0fc57e123f7dbdd60e21a1bfabad9256b4
+33_master_parskats_pilns.png,originali/33_master_parskats_pilns.webp,Nemainīts ekrānattēls,eb3f3c74f9a658784d1d64cf075585eb8a4fc4feb29d057055701de917a20bd9
+34_klienti_master_lapa.png,originali/34_klienti_master_lapa.webp,Nemainīts ekrānattēls,0748e2a3be5866e755f4d05110223e9c64d96a7241fb56e5fe336c4ef56f684b
+35_pasutijumi_master_lapa.png,originali/35_pasutijumi_master_lapa.png,Nemainīts ekrānattēls,371b8243d812df1714f403213d8c8ba6da22c3ae649e40e670ef392e938be1d0
+36_master_izvades_komandas.png,originali/36_master_izvades_komandas.webp,Nemainīts ekrānattēls,46f7dd3becfa1607bcf5bb4120f7f25df7157136bd2e04abbcd1139281feab34
+37_mezglu_gala_parskats.png,originali/37_mezglu_gala_parskats.webp,Tikai taisnstūra izgriezums; saturs nav mainīts,45fc4f7508402d0576bf5dee1971d00ae501f776131b44dbd714276773113881
+38_masters.png,originali/38_masters.webp,Tikai taisnstūra izgriezums; saturs nav mainīts,47a3bad4619d1c2d44a39b661d5092996bb41e9fb1e88f503a215808fc419f21
+39_tris_savienojumi.png,originali/39_tris_savienojumi.webp,Nemainīts ekrānattēls,c93bf4ba9f968bfd8d178574ab6775d1dd4c11d58cff8c3c033af6877f3dc225
+40_ide_konteineri.png,originali/40_ide_konteineri.webp,Nemainīts ekrānattēls,c139947ba876cf7d362624638c0462197581a505738fd5d839a9d8d4060625ad
+41_docker_konteineri.png,originali/41_docker_konteineri.webp,Tikai taisnstūra izgriezums; saturs nav mainīts,717b2f536cfd488a204099fce99d123029b151eff1e4f6d962cd29d399519a96
+42_tablet_servers_fragments.png,originali/42_tablet_servers.png,Taisnstūra izgriezums; saglabātas visas trīs serveru rindas,1414315db467fe0b90f4f0204bad6b1891ef443be8ee9c25f42572a096a9f56f
+originali/Screenshot 2026-12-14 022119.webp,originali/Screenshot 2026-12-14 022119.webp,saglabāts oriģināls,27168a3ccb8779f3d306e76dd9d4fa73a13dda4da42f57253a64ad028396d55e

@@ -1,0 +1,2 @@
+﻿versija,datu_baze,lietotajs,servera_adrese,servera_ports,datubaze_colocated
+"PostgreSQL 15.12-YB-2026.1.3.2-b0 on x86_64-pc-linux-gnu, compiled by clang version 21.1.1 (https://github.com/yugabyte/llvm-project.git efca861cc42178cc4c555d605b36c79d7d121cc1), 64-bit",pd4,pd4_lab,172.21.0.2,5433,false

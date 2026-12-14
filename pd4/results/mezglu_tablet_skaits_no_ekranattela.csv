@@ -1,0 +1,4 @@
+﻿node,region,zone,peer_ui,leader_ui,total_ui
+yb-pd4-1,riga,pc1,16,7,23
+yb-pd4-2,riga,pc1,15,8,23
+yb-pd4-3,riga,pc1,15,8,23

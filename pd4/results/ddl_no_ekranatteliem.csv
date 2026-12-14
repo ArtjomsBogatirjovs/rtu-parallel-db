@@ -1,0 +1,5 @@
+﻿posms,konteksts,darbiba,rezultats,avots,iegusanas_veids
+01,PD4_ADMIN / yugabyte,set password_encryption; create role pd4_lab; create database pd4; revoke all; grant connect,sekmīgi,07_lomas_izveides_fragments.png; 08_datubazes_izveides_zurnals.png,pārnests no autora SQL izpildes ekrānattēla; paroles rinda nav publicēta
+02,PD4_ADMIN_DB / pd4,revoke create on schema public; create schema pd4 authorization pd4_lab,completed,12_shemas_izveide.png,pārnests no ekrānattēla
+03,PD4 / pd4,create table pd4.klienti ... split into 3 tablets,completed,13_klienti_izveide.png; originali/18_klienti_izveide.webp,pārnests no ekrānattēla
+03,PD4 / pd4,create table pd4.pasutijumi ... split into 3 tablets,completed,14_pasutijumi_izveide.png; originali/19_pasutijumi_izveide.webp,pārnests no ekrānattēla

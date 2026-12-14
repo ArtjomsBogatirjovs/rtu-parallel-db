@@ -1,0 +1,4 @@
+﻿master_uuid,rpc_host_port,state,role,broadcast_host_port
+f798b057b9764d3bb7dba6ac7e2c7601,yb-pd4-1:7100,ALIVE,LEADER,yb-pd4-1:7100
+d0c07d3e20da4e94b510c667d4895afc,yb-pd4-2:7100,ALIVE,FOLLOWER,yb-pd4-2:7100
+c036bca3718341e08885545e1c41a002,yb-pd4-3:7100,ALIVE,FOLLOWER,yb-pd4-3:7100

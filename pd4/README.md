@@ -2,11 +2,11 @@
 
 Artjoms Bogatirjovs, 171RDB112. YugabyteDB ar relāciju YSQL saskarni.
 
-**Statuss:** trīs mezgli palaisti; izveidoti savienojumi PD4_ADMIN, PD4_ADMIN_DB un PD4, loma pd4_lab, datubāze/shēma pd4 un abas tabulas. Datu ievade un Q1-Q3 rezultāti vēl nav apstiprināti. Aktuālais melnraksts: `ArtjomsBogatirjovs171RDB112_4pd_draft_v3.docx`.
+**Statuss:** trīs mezgli palaisti; izveidoti savienojumi PD4_ADMIN, PD4_ADMIN_DB un PD4, loma pd4_lab, datubāze/shēma pd4. Abās tabulās ievadītas un atlasītas piecas rindas; Q1-Q3 izpildīti un pārbaudīti. Saņemta ERD, sesijas un colocation metadati, klienti tablet replikas. Arhitektūras shēma un atlikusī topoloģijas/drošības informācija vēl jāpievieno. Aktuālais melnraksts: `ArtjomsBogatirjovs171RDB112_4pd_draft_v4.docx`.
 
 ## Sastāvs un vide
 
-`compose.yaml` - atsevišķs trīs mezglu klasteris; `sql/` - datu bāze, loma, shēma, divas tabulas, fiksēti dati, trīs vaicājumi un vides metadati; `images/` un `results/` - faktiskajiem darba materiāliem. Tajos saglabāti autora sekmīgās izpildes ekrānattēli un no tiem pārnestās rezultātu tabulas; tiešie SQL eksporti vēl nav saņemti.
+`compose.yaml` - atsevišķs trīs mezglu klasteris; `sql/` - datu bāze, loma, shēma, divas tabulas, fiksēti dati, trīs vaicājumi un vides metadati; `07_authentication.sql` - atsevišķa tikai lasāma administratora HBA metadatu atlase; `images/` un `results/` - faktiskajiem darba materiāliem. Tajos saglabāti autora sekmīgās izpildes ekrānattēli un no tiem pārnestās rezultātu tabulas; tiešie SQL eksporti vēl nav saņemti.
 
 Windows 11 Pro x64, Docker Desktop Linux/WSL 2, IntelliJ IDEA Ultimate. Attēls `yugabytedb/yugabyte:2026.1.3.2-b1`, platforma `linux/amd64`, Compose fiksē konkrēto šīs platformas manifestu:
 
@@ -14,7 +14,7 @@ Windows 11 Pro x64, Docker Desktop Linux/WSL 2, IntelliJ IDEA Ultimate. Attēls 
 sha256:b989632c4a8caac17b8da0fd0333abcc7f9dd923a1787d4dea740a64b81df8b3
 ```
 
-Katram mezglam: 2 CPU un 4 GB RAM limits; kopā 6 CPU un 12 GB. 1 MB = 1 048 576 baiti; 1 GB = 1 073 741 824 baiti. Tie ir konfigurēti limiti, nevis izmērīts patēriņš. Pirms pirmās palaišanas nepieciešami brīvi izvēlētie porti, pietiekama Docker VM atmiņa un diska vieta. UI ir norādīts RF=3 un 3 Running mezgli; detalizētais darba tabletu repliku izvietojums vēl nav apstiprināts.
+Katram mezglam: 2 CPU un 4 GB RAM limits; kopā 6 CPU un 12 GB. 1 MB = 1 048 576 baiti; 1 GB = 1 073 741 824 baiti. Tie ir konfigurēti limiti, nevis izmērīts patēriņš. Pirms pirmās palaišanas nepieciešami brīvi izvēlētie porti, pietiekama Docker VM atmiņa un diska vieta. UI ir norādīts RF=3 un 3 Running mezgli; klienti trim tablets apstiprināts viens līderis un divi sekotāji. Pasūtījumu tabletu izvietojums vēl nav saņemts.
 
 Docker izvietojums ar yugabyted dokumentācijā ir atzīmēts kā EA; šis komplekts paredzēts mācībām, nevis production videi.
 

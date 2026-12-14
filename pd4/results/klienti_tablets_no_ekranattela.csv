@@ -1,0 +1,4 @@
+﻿apzimejums,tablet_id,ui_hash_diapazons,leader,follower_1,follower_2
+K1,2c690e29c44c424b8e74240b7edae533,"[0x0000, 0x5554]",yb-pd4-1,yb-pd4-3,yb-pd4-2
+K2,5c947612c4944654bbbbab2dbb21401f,"[0x5555, 0xAAA9]",yb-pd4-3,yb-pd4-1,yb-pd4-2
+K3,f952f7f01a4e4b739d9efa5baeb19905,"[0xAAAA, 0xFFFF]",yb-pd4-2,yb-pd4-1,yb-pd4-3

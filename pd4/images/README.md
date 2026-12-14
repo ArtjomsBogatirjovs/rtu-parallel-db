@@ -1,7 +1,9 @@
-# Ekrānattēli
+# Autora ekrānattēli
 
-Attēli iegūti autora Windows/Docker, YugabyteDB UI un IntelliJ IDEA vidē. PNG faili ir precīzi lasāmības izgriezumi, nevis ģenerēti rezultāti. `ATTELU_AVOTI.csv` norāda katra izgriezuma izcelsmi un koordinātas.
+Saglabāti autora faktiskās Windows PowerShell, YugabyteDB un IntelliJ izpildes attēli. Iepriekšējo failu avoti ir ATTELU_AVOTI.csv, jaunie - ATTELU_AVOTI_V4.csv. Oriģināli atrodas originali/. PNG ir tā paša satura kopija dokumenta ievietošanai, nevis ģenerēts rezultāts.
 
-`originali/` saglabāti saņemtie sekmīgās izpildes pilnie kadri, arī alternatīvie viena posma skati. Atskaite izmanto saturiski atšķirīgos posmus, nevis atkārto vienu savienojumu vairākas reizes. Kadrā ar lomas izveidi bija paroles rinda; komplektā ietverti tikai atsevišķi precīzi fragmenti bez šīs rindas. Pilnais paroles kadrs nav pievienots.
+Jaunie attēli dokumentē datu ievadi, abus piecu rindu rezultātus, ERD, Q1-Q3, sesiju, mezglus, colocation un klienti tablet replikas. Metriku pilnais ekrānattēls saglabāts arhīvā kā papildu novērojums, nevis veiktspējas eksperiments. Vienādu rezultātu atkārtoti kadri nav atkārtoti ievietoti Word. Vecais kadrs ar pasutijumi SQL un vēl atvērtu klienti rezultātu nav pasūtījumu datu pierādījums; izmantots pareizais 021456 kadrs.
 
-Arhitektūras shēma, ERD, datu ievades un vaicājumu rezultātu attēli vēl nav saņemti.
+ERD ir autora attēls; dažu lauku nosaukumi ir apgriezti diagrammas blokos. Gala noformējumam vajadzīgs tā paša ERD lasāms eksports. Arhitektūras shēma vēl nav iesniegta; ERD to neaizstāj.
+
+`16_datu_ievade_zurnals.png` ir Word izmantotais žurnāla apgriezums no `16_datu_ievade.png`. Saglabāti begin, abi INSERT, abu 5 rows affected ziņojumi un commit. Vērtības nav mainītas; pilnais attēls un oriģināls saglabāti.

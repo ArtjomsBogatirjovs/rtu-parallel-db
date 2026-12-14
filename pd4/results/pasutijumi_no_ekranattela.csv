@@ -1,0 +1,6 @@
+﻿id,klienta_id,pasut_datums,summa,statuss
+101,1,2026-10-01,120.00,apmaksats
+102,1,2026-10-08,180.00,apmaksats
+103,2,2026-10-03,250.00,apmaksats
+104,3,2026-10-07,90.00,gaida
+105,4,2026-10-10,60.00,atcelts

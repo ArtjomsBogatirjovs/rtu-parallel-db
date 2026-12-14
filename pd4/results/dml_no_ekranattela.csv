@@ -1,0 +1,5 @@
+﻿darbiba,rezultats
+begin,completed
+insert into pd4.klienti,5 rows affected
+insert into pd4.pasutijumi,5 rows affected
+commit,completed

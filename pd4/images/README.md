@@ -1,5 +1,5 @@
 # Autora ekrānattēli
 
-Attēli rāda faktisko lokālo PD4 izpildi. Oriģināli glabājas originali/. Word izmantoti salasāmībai atlasīti taisnstūra fragmenti; dati nav pārzīmēti vai mainīti. Jauno attēlu izcelsme un oriģinālu SHA-256 ir ATTELU_AVOTI_V5.csv. Visas sekmīgās iesniegtās jaunās darbības saglabātas arhīvā; Word nedublē vienādu saturu dažādos pilnekrāna attēlos.
+Attēli rāda faktisko lokālo PD4 izpildi. Oriģināli glabājas `originali/`; atskaitē atlasīti nepieciešamie attēli un salasāmi taisnstūra fragmenti. Dati nav pārzīmēti vai mainīti. Iepriekšējo attēlu izcelsme norādīta `ATTELU_AVOTI*.csv`.
 
-Gala Overview un jaunā ERD izmantoti aktuālā stāvokļa attēlošanai. Agrākie oriģināli saglabāti. Autora detalizētā arhitektūras shēma vēl nav iesniegta; ERD to neaizstāj.
+`42_tablet_servers_fragments.png` ir fragments no autora pēdējā Master UI ekrānattēla `originali/42_tablet_servers.png`: serveri, statuss un lietotāja tablet-peers/leaders. Visas trīs rindas saglabātas. Atskaitē izmantota faktiskā ERD un repliku izvietojuma tabula, nevis mākslīgi ģenerēta arhitektūras shēma.

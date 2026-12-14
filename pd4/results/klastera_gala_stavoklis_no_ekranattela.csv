@@ -1,0 +1,17 @@
+﻿raditajs,vertiba
+database_version,v2026.1.3.2
+replication_factor,3
+nodes_total,3
+nodes_running,3
+nodes_down,0
+nodes_bootstrapping,0
+tablets_total,23
+tablets_under_replicated,0
+tablets_unavailable,0
+fault_tolerance_ui,Node Level
+authentication_ui,None
+encryption_ui,None
+alert,Low open file limit
+user_tables_master_ui,2
+cluster_balancer_enabled,true
+is_cluster_load_balanced,true

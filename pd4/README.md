@@ -2,7 +2,7 @@
 
 Artjoms Bogatirjovs, 171RDB112. YugabyteDB ar relāciju YSQL saskarni.
 
-**Statuss:** trīs mezgli palaisti; izveidoti savienojumi PD4_ADMIN, PD4_ADMIN_DB un PD4, loma pd4_lab, datubāze/shēma pd4. Abās tabulās ievadītas un atlasītas piecas rindas; Q1-Q3 izpildīti un pārbaudīti. Saņemta ERD, sesijas un colocation metadati, klienti tablet replikas. Arhitektūras shēma un atlikusī topoloģijas/drošības informācija vēl jāpievieno. Aktuālais melnraksts: `ArtjomsBogatirjovs171RDB112_4pd_draft_v4.docx`.
+**Statuss:** trīs mezgli palaisti; izveidoti savienojumi PD4_ADMIN, PD4_ADMIN_DB un PD4, loma pd4_lab, datubāze/shēma pd4. Abās tabulās ievadītas un atlasītas piecas rindas; Q1-Q3 izpildīti un pārbaudīti. Saņemta ERD, sesijas un colocation metadati, klienti tablet replikas. Abu tabulu tablet replikas, Master lomas, gala klastera stāvoklis un HBA faila kārtulas apstiprinātas. Vēl jāpievieno autora arhitektūras shēma. Aktuālais melnraksts: `ArtjomsBogatirjovs171RDB112_4pd_draft_v5.docx`.
 
 ## Sastāvs un vide
 
@@ -14,7 +14,7 @@ Windows 11 Pro x64, Docker Desktop Linux/WSL 2, IntelliJ IDEA Ultimate. Attēls 
 sha256:b989632c4a8caac17b8da0fd0333abcc7f9dd923a1787d4dea740a64b81df8b3
 ```
 
-Katram mezglam: 2 CPU un 4 GB RAM limits; kopā 6 CPU un 12 GB. 1 MB = 1 048 576 baiti; 1 GB = 1 073 741 824 baiti. Tie ir konfigurēti limiti, nevis izmērīts patēriņš. Pirms pirmās palaišanas nepieciešami brīvi izvēlētie porti, pietiekama Docker VM atmiņa un diska vieta. UI ir norādīts RF=3 un 3 Running mezgli; klienti trim tablets apstiprināts viens līderis un divi sekotāji. Pasūtījumu tabletu izvietojums vēl nav saņemts.
+Katram mezglam: 2 CPU un 4 GB RAM limits; kopā 6 CPU un 12 GB. 1 MB = 1 048 576 baiti; 1 GB = 1 073 741 824 baiti. Tie ir konfigurēti limiti, nevis izmērīts patēriņš. Pirms pirmās palaišanas nepieciešami brīvi izvēlētie porti, pietiekama Docker VM atmiņa un diska vieta. Gala UI: RF=3, 3 Running, 0 under-replicated un 0 unavailable. Abām darba tabulām ir pa trim tablets ar vienu līderi un diviem sekotājiem katrā grupā; kopā sešas lietotāja datu grupas un 18 replikas.
 
 Docker izvietojums ar yugabyted dokumentācijā ir atzīmēts kā EA; šis komplekts paredzēts mācībām, nevis production videi.
 
@@ -62,7 +62,7 @@ Dati, žurnāli un mezglu konfigurācija saglabājas sējumos `pd4-yb-1-data`, `
 
 IntelliJ izmanto PostgreSQL JDBC draiveri; atsevišķs PostgreSQL serveris nav nepieciešams. Administrators: `yugabyte`, sākuma datu bāze `yugabyte`; darba loma pēc SQL izveides: `pd4_lab`, datu bāze/shēma `pd4`. Faktiski izmantotais darba JDBC URL: `jdbc:postgresql://localhost:54331/pd4`. Savienojuma tests: SSL no. Connection Manager ir izslēgts. DDL izpildei izmanto autocommit; DML ievadei SQL satur skaidru `begin`/`commit` bloku.
 
-Compose paredz YSQL paroles autentifikāciju ar SCRAM-SHA-256; saņemtie savienojumu testi apstiprina piekļuvi, nevis servera autentifikācijas kārtulu pilnu pārbaudi. Šis ir lokāls mācību izvietojums bez TLS; tas nav ražošanas drošības konfigurācijas paraugs. RPC 7100/9100 ir pieejami tikai Docker tīklā, UI un SQL hosta porti piesaistīti localhost. Visi trīs mezgli atrodas vienā fiziskā datorā un nav neatkarīgas fiziskas atteices zonas.
+HBA faila atlasē TCP savienojumiem norādīta scram-sha-256 metode (host all all all), bet UNIX ligzdai ir atsevišķa local all yugabyte trust kārtula. Abām error ir null. Šis ir faila satura novērojums, nevis pēdējās ielādes žurnāls vai negatīvs paroles tests. Šis ir lokāls mācību izvietojums bez TLS; tas nav ražošanas drošības konfigurācijas paraugs. RPC 7100/9100 ir pieejami tikai Docker tīklā, UI un SQL hosta porti piesaistīti localhost. Visi trīs mezgli atrodas vienā fiziskā datorā un nav neatkarīgas fiziskas atteices zonas.
 
 ## Tehniskie avoti
 

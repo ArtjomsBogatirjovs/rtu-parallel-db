@@ -1,0 +1,3 @@
+﻿line_number,type,database,user_name,address,netmask,auth_method,error
+5,host,{all},{all},all,NULL,scram-sha-256,NULL
+6,local,{all},{yugabyte},NULL,NULL,trust,NULL

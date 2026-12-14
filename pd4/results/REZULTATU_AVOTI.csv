@@ -1,11 +1,20 @@
-﻿fails,avots,iegusanas_veids
-klienti_no_ekranattela.csv,images/17_klienti_dati.png,pārnests no autora ekrānattēla; nav tiešs datubāzes eksports
-pasutijumi_no_ekranattela.csv,images/18_pasutijumi_dati.png,pārnests no autora ekrānattēla; nav tiešs datubāzes eksports
-q1_no_ekranattela.csv,images/20_q1.png,pārnests no autora ekrānattēla; nav tiešs datubāzes eksports
-q2_no_ekranattela.csv,images/21_q2.png,pārnests no autora ekrānattēla; nav tiešs datubāzes eksports
-q3_no_ekranattela.csv,images/22_q3.png,pārnests no autora ekrānattēla; nav tiešs datubāzes eksports
-klienti_tablets_no_ekranattela.csv,images/15_klienti_tablets.png,pārnests no autora ekrānattēla; nav tiešs datubāzes eksports
-nodes_no_ekranattela.csv,images/24_mezgli.png,pārnests no autora ekrānattēla; nav tiešs datubāzes eksports
-connection_no_ekranattela.csv,images/23_sesija.png; images/originali/Screenshot 2026-12-14 022119.webp,pārnests no autora ekrānattēla; nav tiešs datubāzes eksports
-tables_no_ekranattela.csv,images/25_tabulu_colocation.png,pārnests no autora ekrānattēla; nav tiešs datubāzes eksports
-dml_no_ekranattela.csv,images/16_datu_ievade.png,pārnests no autora ekrānattēla; nav tiešs datubāzes eksports
+fails,avots,iegusanas_veids
+authentication_no_ekranattela.csv,images/29_authentication.png,Pārnests no autora ekrānattēla; nav tiešs datubāzes eksports
+connection_no_ekranattela.csv,images/23_sesija.png; images/originali/Screenshot 2026-12-14 022119.webp,Pārnests no autora ekrānattēla; nav tiešs datubāzes eksports
+ddl_no_ekranatteliem.csv,images/07_lomas_izveides_fragments.png; images/08_datubazes_izveides_zurnals.png; images/12_shemas_izveide.png; images/13_klienti_izveide.png; images/originali/18_klienti_izveide.webp; images/14_pasutijumi_izveide.png; images/originali/19_pasutijumi_izveide.webp,Pārnests no autora ekrānattēliem; nav tiešs datubāzes eksports
+dml_no_ekranattela.csv,images/16_datu_ievade.png,Pārnests no autora ekrānattēla; nav tiešs datubāzes eksports
+klastera_gala_stavoklis_no_ekranattela.csv,images/28_klastera_gala_parskats.png; images/33_master_parskats.png,Pārnests no autora ekrānattēla; nav tiešs datubāzes eksports
+klasteris_no_ekranattela.csv,images/05_klastera_parskats.png,Pārnests no autora ekrānattēliem; nav tiešs datubāzes eksports
+klienti_no_ekranattela.csv,images/17_klienti_dati.png,Pārnests no autora ekrānattēla; nav tiešs datubāzes eksports
+klienti_tablets_no_ekranattela.csv,images/15_klienti_tablets.png,Pārnests no autora ekrānattēla; nav tiešs datubāzes eksports
+masters_no_ekranattela.csv,images/38_masters.png,Pārnests no autora ekrānattēla; nav tiešs datubāzes eksports
+mezglu_tablet_skaits_no_ekranattela.csv,images/37_mezglu_gala_parskats.png,Pārnests no autora ekrānattēla; nav tiešs datubāzes eksports
+nodes_no_ekranattela.csv,images/24_mezgli.png,Pārnests no autora ekrānattēla; nav tiešs datubāzes eksports
+pasutijumi_no_ekranattela.csv,images/18_pasutijumi_dati.png,Pārnests no autora ekrānattēla; nav tiešs datubāzes eksports
+pasutijumi_tablets_no_ekranattela.csv,images/27_pasutijumi_tablets.png,Pārnests no autora ekrānattēla; nav tiešs datubāzes eksports
+q1_no_ekranattela.csv,images/20_q1.png,Pārnests no autora ekrānattēla; nav tiešs datubāzes eksports
+q2_no_ekranattela.csv,images/21_q2.png,Pārnests no autora ekrānattēla; nav tiešs datubāzes eksports
+q3_no_ekranattela.csv,images/22_q3.png,Pārnests no autora ekrānattēla; nav tiešs datubāzes eksports
+savienojumi_no_ekranatteliem.csv,images/06_admin_savienojums.png; images/09_admin_db_savienojums.png; images/10_darba_savienojums.png,Pārnests no autora ekrānattēliem; nav tiešs datubāzes eksports
+tables_no_ekranattela.csv,images/25_tabulu_colocation.png,Pārnests no autora ekrānattēla; nav tiešs datubāzes eksports
+tabulu_replikacijas_iestatijumi_no_ekranattela.csv,images/34_klienti_master_lapa.png; images/35_pasutijumi_master_lapa.png,Pārnests no autora ekrānattēla; nav tiešs datubāzes eksports

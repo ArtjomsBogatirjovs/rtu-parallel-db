@@ -1,43 +1,36 @@
-# PD4 - NewSQL datu bāzes sistēmas
+# PD4 — NewSQL datu bāzes sistēmas
 
-Artjoms Bogatirjovs, 171RDB112. Praktiskajā daļā izveidots trīs mezglu YugabyteDB klasteris ar YSQL, divas saistītas tabulas (5 + 5 rindas) un izpildīti trīs biznesa vaicājumi. Faktiskās replikas, Master lomas un rezultāti dokumentēti atskaitē.
+Artjoms Bogatirjovs, 171RDB112.
 
-[Atskaite Word formātā](ArtjomsBogatirjovs171RDB112_4pd.docx). Sistēmas arhitektūra aprakstīta tekstā un repliku izvietojuma tabulā; atsevišķa detalizēta arhitektūras shēma nav iekļauta.
+[Atskaite Word formātā](ArtjomsBogatirjovs171RDB112_4pd.docx)
 
-## Sastāvs un vide
+Praktiskajā darbā izveidots trīs mezglu YugabyteDB klasteris ar YSQL saskarni. Datubāzē `pd4` izveidotas saistītas tabulas `pd4.klienti` un `pd4.pasutijumi`, katrā ievadot piecas rindas. Izpildīti trīs vaicājumi ar tabulu savienošanu, grupēšanu, CTE, logu funkcijām un korelētiem apakšvaicājumiem.
 
-- `compose.yaml` - trīs mezglu lokālais klasteris.
-- `sql/` - datubāzes, lomas, shēmas un tabulu definīcijas, dati, vaicājumi un metadatu atlases.
-- `images/`, `results/` - autora ekrānattēli, faktiskās komandu izvades un no ekrānattēliem pārnestie CSV.
+## Rezultāti
 
-Windows 11 Pro x64, Docker Desktop Linux/WSL 2, IntelliJ IDEA Ultimate. Attēls `yugabytedb/yugabyte:2026.1.3.2-b1`, platforma `linux/amd64`; manifests fiksēts Compose. Katram mezglam 2 CPU un 4 GB RAM limits. RF=3; visi trīs mezgli vienā fiziskā datorā. Datu sējumi `pd4-yb-1-data`, `pd4-yb-2-data`, `pd4-yb-3-data`, datu katalogs `/mnt/disk0/yb_data`, tīkls `pd4-yb-net`.
+- Katrai tabulai ir trīs lietotāja tablets; RF=3 nodrošina kopā 18 šo tablets replikas.
+- Q1 atgriež piecu klientu pasūtījumu kopsavilkumu.
+- Q2 atgriež trīs apmaksātus pasūtījumus, to uzkrājumu un īpatsvaru; kopējā apmaksātā summa ir 550 EUR.
+- Q3 atgriež trīs klientus bez apmaksātiem pasūtījumiem.
+- Gala klastera pārskatā ir trīs aktīvi mezgli, 0 under-replicated un 0 unavailable tablets.
 
-## Instalēšana un palaišana
+## Faili
 
-Sākotnējai instalēšanai `pd4/` katalogā izveido lokālu `.env` pēc `.env.example` un norāda savu `YSQL_PASSWORD`. Paroles repozitorijā neglabā. Pirms palaišanas nepieciešami brīvi porti un pietiekami resursi.
+| Fails vai katalogs | Saturs |
+|---|---|
+| `ArtjomsBogatirjovs171RDB112_4pd.docx` | Darba atskaite, analīze un secinājumi. |
+| `compose.yaml` | Faktiski izmantotā trīs mezglu klastera konfigurācija. |
+| `.env.example` | Konfigurācijā izmantotā `YSQL_PASSWORD` mainīgā veidne bez paroles. |
+| `sql/` | Lomas, datubāzes, shēmas un tabulu definīcijas; ievadītie dati; Q1–Q3 un metadatu vaicājumi. |
+| `images/` | Darba ekrānattēli un to avotu saraksts. |
+| `results/` | Sākotnējās komandu izvades un no ekrānattēliem pārnestie rezultāti. |
 
-```text
-docker compose config --quiet
-docker compose pull
-docker compose run --rm --no-deps --user 0:0 --entrypoint chown yb1 -v yugabyte: /mnt/disk0
-docker compose run --rm --no-deps --user 0:0 --entrypoint chown yb2 -v yugabyte: /mnt/disk0
-docker compose run --rm --no-deps --user 0:0 --entrypoint chown yb3 -v yugabyte: /mnt/disk0
-docker compose up -d --wait --wait-timeout 600 yb1
-docker compose up -d --wait --wait-timeout 600 yb2
-docker compose up -d --wait --wait-timeout 600 yb3
-```
+## Izpildes vide
 
-Sējumu īpašnieks ir `yugabyte`; otrais un trešais mezgls pievienojas pirmajam ar `--join`. Jau izveidotu konteineru kopīgai palaišanai izmanto `docker compose start --wait --wait-timeout 600`, apturēšanai - `docker compose stop`. Dati paliek sējumos. Šis ir lokāls mācību izvietojums, nevis ražošanas konfigurācija.
+Windows 11 Pro x64, Docker Desktop Linux/WSL 2 un IntelliJ IDEA Ultimate. Izmantots attēls `yugabytedb/yugabyte:2026.1.3.2-b1`, platforma `linux/amd64`; manifests fiksēts Compose konfigurācijā. Katram mezglam noteikts 2 CPU un 4 GB RAM limits. Visi trīs mezgli darbojas vienā fiziskā datorā ar atsevišķiem datu sējumiem.
 
-## Savienojums
+YSQL hosta porti ir `54331`, `54332` un `54333`; klastera UI ports ir `15433`. Publicētie porti piesaistīti `127.0.0.1`. Darba savienojums izmanto lietotāju `pd4_lab`, datubāzi un shēmu `pd4`. Paroles mainīgā vērtība nav iekļauta konfigurācijas failos.
 
-| Pakalpojums | Hosta adrese / ports | Konteinera ports |
-|---|---|---|
-| YSQL | 127.0.0.1:54331 / 54332 / 54333 | 5433 |
-| Klastera UI | http://127.0.0.1:15433 | 15433 |
-| Master UI | 127.0.0.1:7001 / 7002 / 7003 | 7000 |
-| TServer UI | 127.0.0.1:9001 / 9002 / 9003 | 9000 |
+Sistēmas uzbūve un faktiskais repliku izvietojums aprakstīts atskaitē; atsevišķa detalizēta arhitektūras shēma nav pievienota. Darbā nav veikti mērogošanas veiktspējas vai atteices eksperimenti.
 
-IntelliJ izmanto PostgreSQL JDBC draiveri; visi darba savienojumi uz pirmo mezglu (54331). `PD4_ADMIN`: `yugabyte` / `yugabyte`; `PD4_ADMIN_DB`: `yugabyte` / `pd4`; `PD4`: `pd4_lab` / `pd4` (shēma `pd4`). Darba URL: `jdbc:postgresql://localhost:54331/pd4`. DDL - autocommit; DML - `begin`/`commit`. SQL un UI porti publicēti tikai localhost; TLS nav izmantots. RPC 7100/9100 - iekšējā tīklā.
-
-Dokumentācija: [YugabyteDB](https://docs.yugabyte.com/stable/).
+[YugabyteDB dokumentācija](https://docs.yugabyte.com/stable/)

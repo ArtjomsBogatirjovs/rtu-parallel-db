@@ -1,5 +1,5 @@
-# Autora ekrānattēli
+# Darba ekrānattēli
 
-Attēli rāda faktisko lokālo PD4 izpildi. Oriģināli glabājas `originali/`; atskaitē atlasīti nepieciešamie attēli un salasāmi taisnstūra fragmenti. Dati nav pārzīmēti vai mainīti. Iepriekšējo attēlu izcelsme norādīta `ATTELU_AVOTI*.csv`.
+Katalogā saglabāti darba izpildes ekrānattēli: klasteris, savienojumi, tabulas, datu ievade, Q1–Q3, replikas un autentifikācijas kārtulas. `originali/` satur iesniegtos sākotnējos attēlus; PNG faili ir pilnu attēlu pārveides vai taisnstūra fragmenti.
 
-`42_tablet_servers_fragments.png` ir fragments no autora pēdējā Master UI ekrānattēla `originali/42_tablet_servers.png`: serveri, statuss un lietotāja tablet-peers/leaders. Visas trīs rindas saglabātas. Atskaitē izmantota faktiskā ERD un repliku izvietojuma tabula, nevis mākslīgi ģenerēta arhitektūras shēma.
+`ATTELU_AVOTI.csv` norāda attēlu avotus, apstrādi un pieejamo avotu SHA-256. Trīs agrāko fragmentu pilnie avota faili nav komplektā; tas norādīts sarakstā. Skaitliskie rezultāti attēlos nav mainīti.

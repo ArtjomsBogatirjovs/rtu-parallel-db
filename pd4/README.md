@@ -2,11 +2,11 @@
 
 Artjoms Bogatirjovs, 171RDB112. YugabyteDB ar relāciju YSQL saskarni.
 
-**Statuss:** sagatavota konfigurācija, SQL un atskaites melnraksts. Attēla lejupielāde ir apstiprināta; klastera gatavība un SQL rezultāti vēl nav apstiprināti. Melnraksts: `ArtjomsBogatirjovs171RDB112_4pd_draft_v2.docx`. Gala atskaite pēc faktiskās izpildes būs `ArtjomsBogatirjovs171RDB112_4pd.docx`.
+**Statuss:** trīs mezgli palaisti; izveidoti savienojumi PD4_ADMIN, PD4_ADMIN_DB un PD4, loma pd4_lab, datubāze/shēma pd4 un abas tabulas. Datu ievade un Q1-Q3 rezultāti vēl nav apstiprināti. Aktuālais melnraksts: `ArtjomsBogatirjovs171RDB112_4pd_draft_v3.docx`.
 
 ## Sastāvs un vide
 
-`compose.yaml` - atsevišķs trīs mezglu klasteris; `sql/` - datu bāze, loma, shēma, divas tabulas, fiksēti dati, trīs vaicājumi un vides metadati; `images/` un `results/` - faktiskajiem darba materiāliem. Pašlaik šajos divos katalogos rezultātu nav.
+`compose.yaml` - atsevišķs trīs mezglu klasteris; `sql/` - datu bāze, loma, shēma, divas tabulas, fiksēti dati, trīs vaicājumi un vides metadati; `images/` un `results/` - faktiskajiem darba materiāliem. Tajos saglabāti autora sekmīgās izpildes ekrānattēli un no tiem pārnestās rezultātu tabulas; tiešie SQL eksporti vēl nav saņemti.
 
 Windows 11 Pro x64, Docker Desktop Linux/WSL 2, IntelliJ IDEA Ultimate. Attēls `yugabytedb/yugabyte:2026.1.3.2-b1`, platforma `linux/amd64`, Compose fiksē konkrēto šīs platformas manifestu:
 
@@ -14,7 +14,7 @@ Windows 11 Pro x64, Docker Desktop Linux/WSL 2, IntelliJ IDEA Ultimate. Attēls 
 sha256:b989632c4a8caac17b8da0fd0333abcc7f9dd923a1787d4dea740a64b81df8b3
 ```
 
-Katram mezglam: 2 CPU un 4 GB RAM limits; kopā 6 CPU un 12 GB. 1 MB = 1 048 576 baiti; 1 GB = 1 073 741 824 baiti. Tie ir konfigurēti limiti, nevis izmērīts patēriņš. Pirms pirmās palaišanas nepieciešami brīvi izvēlētie porti, pietiekama Docker VM atmiņa un diska vieta. Plānotais RF ir 3; to un faktiskās replikas apstiprina pēc visu mezglu pievienošanas.
+Katram mezglam: 2 CPU un 4 GB RAM limits; kopā 6 CPU un 12 GB. 1 MB = 1 048 576 baiti; 1 GB = 1 073 741 824 baiti. Tie ir konfigurēti limiti, nevis izmērīts patēriņš. Pirms pirmās palaišanas nepieciešami brīvi izvēlētie porti, pietiekama Docker VM atmiņa un diska vieta. UI ir norādīts RF=3 un 3 Running mezgli; detalizētais darba tabletu repliku izvietojums vēl nav apstiprināts.
 
 Docker izvietojums ar yugabyted dokumentācijā ir atzīmēts kā EA; šis komplekts paredzēts mācībām, nevis production videi.
 
@@ -40,7 +40,7 @@ Sējuma īpašnieka iestatīšana attiecas tikai uz trim jaunajiem PD4 sējumiem
 Jau izveidoto konteineru palaišana notiek kopā, lai atjaunotos Master kvorums:
 
 ```text
-docker compose start
+docker compose start --wait --wait-timeout 600
 ```
 
 Darba beigās aptur tikai šo projektu:
@@ -60,9 +60,9 @@ Dati, žurnāli un mezglu konfigurācija saglabājas sējumos `pd4-yb-1-data`, `
 | Master UI, mezgli 1/2/3 | `http://127.0.0.1:7001` / `7002` / `7003` | 7000 |
 | TServer UI, mezgli 1/2/3 | `http://127.0.0.1:9001` / `9002` / `9003` | 9000 |
 
-IntelliJ izmanto PostgreSQL JDBC draiveri; atsevišķs PostgreSQL serveris nav nepieciešams. Administrators: `yugabyte`, sākuma datu bāze `yugabyte`; darba loma pēc SQL izveides: `pd4_lab`, datu bāze/shēma `pd4`. Darba JDBC URL: `jdbc:postgresql://127.0.0.1:54331/pd4?sslmode=disable`. Connection Manager ir izslēgts. DDL izpildei izmanto autocommit; DML ievadei SQL satur skaidru `begin`/`commit` bloku.
+IntelliJ izmanto PostgreSQL JDBC draiveri; atsevišķs PostgreSQL serveris nav nepieciešams. Administrators: `yugabyte`, sākuma datu bāze `yugabyte`; darba loma pēc SQL izveides: `pd4_lab`, datu bāze/shēma `pd4`. Faktiski izmantotais darba JDBC URL: `jdbc:postgresql://localhost:54331/pd4`. Savienojuma tests: SSL no. Connection Manager ir izslēgts. DDL izpildei izmanto autocommit; DML ievadei SQL satur skaidru `begin`/`commit` bloku.
 
-YSQL izmanto paroles autentifikāciju ar SCRAM-SHA-256. Šis ir lokāls mācību izvietojums bez TLS; tas nav ražošanas drošības konfigurācijas paraugs. RPC 7100/9100 ir pieejami tikai Docker tīklā, UI un SQL hosta porti piesaistīti localhost. Visi trīs mezgli atrodas vienā fiziskā datorā un nav neatkarīgas fiziskas atteices zonas.
+Compose paredz YSQL paroles autentifikāciju ar SCRAM-SHA-256; saņemtie savienojumu testi apstiprina piekļuvi, nevis servera autentifikācijas kārtulu pilnu pārbaudi. Šis ir lokāls mācību izvietojums bez TLS; tas nav ražošanas drošības konfigurācijas paraugs. RPC 7100/9100 ir pieejami tikai Docker tīklā, UI un SQL hosta porti piesaistīti localhost. Visi trīs mezgli atrodas vienā fiziskā datorā un nav neatkarīgas fiziskas atteices zonas.
 
 ## Tehniskie avoti
 

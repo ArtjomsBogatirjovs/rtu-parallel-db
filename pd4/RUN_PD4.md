@@ -2,6 +2,61 @@
 
 Этот файл хранится **вне репозитория**. Команды выполняются локально, ассистент YugabyteDB не запускал. YAML разобран статически; параметры и SQL сверены с официальной документацией. При любой неожиданной ошибке остановиться, сохранить её текст и не повторять уже успешные операции. Не выполнять очистку, `down -v`, общий stop/prune и не трогать ПД1-ПД3.
 
+## Текущее продолжение после ошибки прав
+
+Уже подтверждены по снимкам: успешный `docker compose pull`, создание сети и трёх PD4-томов/контейнеров. `free -m` показал available 26693 MB, `df -h /mnt/disk0` - 924G доступного места в Linux-файловой системе. Это не отдельный замер свободного места на физическом Windows-диске. Эти операции и проверку известного окружения не повторять.
+
+В исходной инструкции была ошибочно задана группа `yugabyte:yugabyte`; команда завершилась `invalid group`. Все три сервера затем получили `PermissionError` при попытке создать `/mnt/disk0/yb_data`. До инициализации БД выполнение не дошло. Не менять образ, Compose, SQL, пароли или режим запуска сервера; не удалять тома и контейнеры.
+
+Рабочий каталог - существующий `pd4/`, та же PowerShell-консоль. Каждую строку выполнить отдельно, продолжать только после успеха. При любой новой ошибке остановиться.
+
+Сначала остановить только ПД4:
+
+```text
+docker compose stop yb1 yb2 yb3
+```
+
+Назначить владельца и первичную группу, определяемую из учётной записи пользователя в том же закреплённом образе. Числовые UID/GID не угадываются; root используется только в одноразовой утилите `chown`, не в серверных контейнерах. Изменяется только корень каждого PD4-тома, без рекурсии и без удаления данных:
+
+```text
+docker compose run --rm --no-deps --user 0:0 --entrypoint chown yb1 -v yugabyte: /mnt/disk0
+docker compose run --rm --no-deps --user 0:0 --entrypoint chown yb2 -v yugabyte: /mnt/disk0
+docker compose run --rm --no-deps --user 0:0 --entrypoint chown yb3 -v yugabyte: /mnt/disk0
+```
+
+После успешных трёх `chown` запустить **только первый уже созданный контейнер** и дождаться успешного окончания команды:
+
+```text
+docker compose start --wait --wait-timeout 600 yb1
+```
+
+Только после успеха первого запустить второй, а после успеха второго - третий:
+
+```text
+docker compose start --wait --wait-timeout 600 yb2
+docker compose start --wait --wait-timeout 600 yb3
+```
+
+Контейнеры уже созданы, поэтому используются `start`, а не повторные `pull/up`. Последовательность здесь относится к ещё не инициализированному кластеру. После завершённой установки обычный повторный запуск всех узлов выполняется вместе, как указано ниже.
+
+После успеха всех трёх:
+
+```text
+docker compose ps
+```
+
+Если запуск конкретного узла завершился ошибкой, следующие узлы и SQL не запускать. Получить **новый** короткий журнал именно этого сервиса, например для первого:
+
+```text
+docker compose logs --no-color --tail=80 yb1
+```
+
+При ошибке yb2/yb3 в последней команде указать соответствующий сервис. Старые уже присланные traceback повторно не нужны. Не отправлять пароли.
+
+После подтверждённого здорового состояния вернуться в раздел 4 к `list_all_masters` и `get_universe_config`, а не к `up`. Ранее эти две команды не выполнились из-за restarting; созданные перенаправлением файлы не доказывают топологию. Сохранять новые корректные выводы только после реального успеха команд. До трёх Master/TServer и RF=3 к созданию таблиц не переходить.
+
+Исправление в этом файле подготовлено, но его локальное выполнение пользователем ещё не подтверждено.
+
 ## 1. Что подготовлено и что ещё не подтверждено
 
 Выбран стабильный YugabyteDB **2026.1.3.2-b1**, опубликованный 01.12.2026. Официальный Docker Hub указывает `linux/amd64` и manifest:
@@ -10,7 +65,7 @@
 sha256:b989632c4a8caac17b8da0fd0333abcc7f9dd923a1787d4dea740a64b81df8b3
 ```
 
-Compose закрепляет tag вместе с этим platform manifest, а не изменяемый `latest`. Multi-platform index имеет другой digest: `sha256:cd4baeb187e5578afc2fc61b8357042e0f541401bb88c189ea3bb0e89720e2b4`. Различие index/manifest нормально. Проверены опубликованные метаданные; локальный pull и запуск пока не выполнены.
+Compose закрепляет tag вместе с этим platform manifest, а не изменяемый `latest`. Multi-platform index имеет другой digest: `sha256:cd4baeb187e5578afc2fc61b8357042e0f541401bb88c189ea3bb0e89720e2b4`. Различие index/manifest нормально. Ранее проверены опубликованные метаданные. По присланному снимку локальный pull выполнен успешно; содержимое перенаправленных image_manifest.json и image_identity.txt отдельно ещё не получено. Работоспособный кластер пока не подтверждён.
 
 Три узла по 2 CPU / 4 GB: всего 6 CPU / 12 GB. Из ранее подтверждённых Docker 30,06 GB после такого лимита формально остаётся 18,06 GB, но это **не измерение текущей свободной памяти**. До up нужен приведённый ниже контроль свободных ресурсов. Выделение RF=3 - методика этой лабораторной, не новое требование преподавателя. Все узлы имеют одну метку `local.riga.pc1`, `fault_tolerance=none`; это один физический ПК. Документация yugabyted отмечает Docker-развёртывание как EA; стабильный релиз продукта не превращает локальный Docker-кластер в production-конфигурацию.
 
@@ -61,12 +116,12 @@ docker compose run --rm --no-deps --entrypoint df yb1 -h /mnt/disk0
 
 ## 4. Первое создание трёх узлов
 
-Только для новых PD4-томов назначить владельца корня монтирования. `chown` не рекурсивный и не обращается к чужим томам:
+При первой установке назначить владельца корня новых PD4-томов. `yugabyte:` задаёт пользователя и его первичную группу из образа, без предположения о группе с тем же именем. `-v` показывает результат; `chown` не рекурсивный и не обращается к чужим томам. Для уже возникшей ошибки использовать раздел «Текущее продолжение» выше, не повторять весь первый запуск:
 
 ```text
-docker compose run --rm --no-deps --user 0:0 --entrypoint chown yb1 yugabyte:yugabyte /mnt/disk0
-docker compose run --rm --no-deps --user 0:0 --entrypoint chown yb2 yugabyte:yugabyte /mnt/disk0
-docker compose run --rm --no-deps --user 0:0 --entrypoint chown yb3 yugabyte:yugabyte /mnt/disk0
+docker compose run --rm --no-deps --user 0:0 --entrypoint chown yb1 -v yugabyte: /mnt/disk0
+docker compose run --rm --no-deps --user 0:0 --entrypoint chown yb2 -v yugabyte: /mnt/disk0
+docker compose run --rm --no-deps --user 0:0 --entrypoint chown yb3 -v yugabyte: /mnt/disk0
 ```
 
 Серверные контейнеры работают под `yugabyte`. Первый узел инициализирует новую среду; второй и третий присоединяются к первому. Команды последовательно, каждая только после успешного завершения предыдущей:
@@ -218,3 +273,10 @@ docker compose start --wait --wait-timeout 600
 ## Проверенные внешние источники
 
 [Релиз](https://docs.yugabyte.com/stable/releases/ybdb-releases/v2026.1/), [manifest](https://hub.docker.com/layers/yugabytedb/yugabyte/2026.1.3.2-b1/images/sha256-b989632c4a8caac17b8da0fd0333abcc7f9dd923a1787d4dea740a64b81df8b3), [yugabyted](https://docs.yugabyte.com/stable/reference/configuration/yugabyted/), [ресурсы](https://docs.yugabyte.com/stable/deploy/checklist/), [порты](https://docs.yugabyte.com/stable/reference/configuration/default-ports/), [Master](https://docs.yugabyte.com/stable/architecture/yb-master/), [TServer](https://docs.yugabyte.com/stable/architecture/yb-tserver/), [Raft-репликация](https://docs.yugabyte.com/stable/architecture/docdb-replication/replication/), [распределённая транзакция](https://docs.yugabyte.com/stable/architecture/transactions/transactional-io-path/), [yb-admin](https://docs.yugabyte.com/stable/admin/yb-admin/), [SQL](https://docs.yugabyte.com/stable/api/ysql/), [транзакционный DDL](https://docs.yugabyte.com/stable/architecture/transactions/transactional-ddl/), [Docker start](https://docs.docker.com/reference/cli/docker/compose/start/).
+
+## Источники исправления прав и продолжения запуска
+
+- GNU Coreutils, `chown`, форма `owner:`: https://github.com/coreutils/coreutils/blob/master/man/chown.x
+- Docker Compose `run` (одноразовая команда с томами сервиса): https://docs.docker.com/reference/cli/docker/compose/run/
+- Docker Compose `stop` (без удаления): https://docs.docker.com/reference/cli/docker/compose/stop/
+- Docker Compose `start --wait` (существующие контейнеры): https://docs.docker.com/reference/cli/docker/compose/start/

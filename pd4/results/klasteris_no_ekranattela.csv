@@ -1,0 +1,17 @@
+﻿raditajs,vertiba,avots,iegusanas_veids
+database_version,v2026.1.3.2,images/05_klastera_parskats.png,pārnests no ekrānattēla
+replication_factor,3,images/05_klastera_parskats.png,pārnests no ekrānattēla
+nodes_total,3,images/05_klastera_parskats.png,pārnests no ekrānattēla
+nodes_running,3,images/05_klastera_parskats.png,pārnests no ekrānattēla
+nodes_down,0,images/05_klastera_parskats.png,pārnests no ekrānattēla
+nodes_bootstrapping,0,images/05_klastera_parskats.png,pārnests no ekrānattēla
+tablets_total,9,images/05_klastera_parskats.png,pārnests no ekrānattēla
+tablets_under_replicated,5,images/05_klastera_parskats.png,pārnests no ekrānattēla
+tablets_unavailable,0,images/05_klastera_parskats.png,pārnests no ekrānattēla
+fault_tolerance,Node Level,images/05_klastera_parskats.png,pārnests no ekrānattēla
+total_vcpu,96,images/05_klastera_parskats.png,pārnests no ekrānattēla
+total_memory,6 GB,images/05_klastera_parskats.png,pārnests no ekrānattēla
+total_disk_size,3020.56 GB,images/05_klastera_parskats.png,pārnests no ekrānattēla
+encryption,None,images/05_klastera_parskats.png,pārnests no ekrānattēla
+authentication,None,images/05_klastera_parskats.png,pārnests no ekrānattēla
+alert,Low open file limit,images/05_klastera_parskats.png,pārnests no ekrānattēla

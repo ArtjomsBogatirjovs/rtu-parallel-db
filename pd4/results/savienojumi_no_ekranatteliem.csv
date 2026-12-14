@@ -1,0 +1,4 @@
+﻿savienojums,draiveris,host,ports,lietotajs,datu_baze,test_connection,ssl,avots,iegusanas_veids
+PD4_ADMIN,PostgreSQL JDBC 42.7.3,localhost,54331,yugabyte,yugabyte,Succeeded,no,images/06_admin_savienojums.png,pārnests no ekrānattēla
+PD4_ADMIN_DB,PostgreSQL JDBC 42.7.3,localhost,54331,yugabyte,pd4,Succeeded,no,images/09_admin_db_savienojums.png,pārnests no ekrānattēla
+PD4,PostgreSQL JDBC 42.7.3,localhost,54331,pd4_lab,pd4,Succeeded,no,images/10_darba_savienojums.png,pārnests no ekrānattēla
